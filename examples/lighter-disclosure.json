@@ -9,7 +9,7 @@
     "type": "ZK Rollup perp DEX (Lighter Core + EVM sidecar)",
     "network": "Ethereum L2",
     "summary": "One of the first exchange L2s to publish a concrete PQ roadmap (3 Dec 2026). Hash-based batch proofs are the strongest component; governance multisigs and L1 dependencies remain classical.",
-    "report_url": "https://quant-resilience.xyz/assessments/lighter"
+    "report_url": "https://andrewddw.github.io/quant-resilience/docs/assessments/lighter-2026-12-18.md"
   },
   "assessments": [
     {

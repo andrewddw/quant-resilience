@@ -1,66 +1,67 @@
-# Quant Resilience — CRS-Lite v0.1 (упрощённая методология)
+# Quant Resilience - CRS-Lite v0.1 (simplified methodology)
 
-> Это минимальная версия для запуска. Полный RFC-001 (13 разделов) сохраняется как
-> дорожная карта; в CRS-Lite оставлено только то, что нужно для первых оценок
-> и публичного MVP. Всё, что вырезано, Listed ниже в разделе «Отложено».
+> This is the minimal launch version. The full RFC-001 (13 sections) is kept as
+> the roadmap; CRS-Lite contains only what the first assessments and the public
+> MVP need. Everything cut is listed below under "Deferred".
 
-## Суть за 30 секунд
+## The idea in 30 seconds
 
-Мы оцениваем не «страшен ли квантовый компьютер», а **что именно у проекта
-зависит от уязвимой криптографии и есть ли у него доказанный план замены**.
-Оценка = минимум по 4 проверкам. Неизвестное = U, а не хороший балл.
+We do not evaluate "how scary quantum computers are". We evaluate **exactly what
+depends on vulnerable cryptography in a project, and whether a replacement plan
+is proven**. A project's score = the minimum across 4 checks. Unknown = U, never
+a good score.
 
-## 4 проверки (checks)
+## 4 checks
 
-| # | Проверка | Вопрос |
-|---|----------|--------|
-| C1 | Пользовательские подписи | Какие подписи используют пользователи? Публичные ключи раскрываются on-chain? Есть ли PQ-путь для пользователей? |
-| C2 | Админ-ключи и управление | Multisig/upgrade/admin-роли — на какой криптографии? Может ли legacy-путь обойти защиту? |
-| C3 | Зависимости (мосты, L1/L2, оракулы) | От чьей криптографии зависит вывод средств? Есть ли подтверждённый план поставщика? |
-| C4 | План миграции (crypto agility) | Есть ли технический план замены алгоритмов, тесты, ответственные? Или только обещание в Twitter? |
+| # | Check | Question |
+|---|-------|----------|
+| C1 | User signatures | Which signatures do users rely on? Are public keys exposed on-chain? Is there a PQ path for users? |
+| C2 | Admin keys & governance | Multisig / upgrade / admin roles - what cryptography? Can a legacy path bypass the protection? |
+| C3 | Dependencies (bridges, L1, oracles) | What third-party cryptography does fund withdrawal depend on? Is there a confirmed provider plan? |
+| C4 | Migration plan (crypto agility) | Is there a technical plan to replace algorithms, with tests and owners? Or just a tweet? |
 
-## 4 уровня готовности (stage)
+## 4 readiness stages
 
-| Stage | Название | Что должно быть TRUE |
-|-------|----------|---------------------|
-| 0 | Unknown / none | Нет сведений или ничего не делалось |
-| 1 | Inventoried | Инвентаризация проведена: какие ключи/подписи где используются, что раскрыто on-chain |
-| 2 | Planned | Есть технический план миграции (не твит), ответственные, зависимости |
-| 3 | Deployed | Новая защита реально работает в mainnet, подтверждено on-chain |
+| Stage | Name | What must be TRUE |
+|-------|------|-------------------|
+| 0 | Unknown / none | No information, or nothing done |
+| 1 | Inventoried | Inventory exists: which keys/signatures are used where, what is exposed on-chain |
+| 2 | Planned | A technical migration plan exists (not a tweet), with owners and dependencies |
+| 3 | Deployed | New protection is actually running on mainnet, confirmed on-chain |
 
-**Итог проекта = минимальный stage из C1–C4.** Один слабый компонент тянет весь
-профиль вниз — это фича, а не баг.
+**Project result = minimum stage across C1-C4.** One weak component drags the
+whole profile down - that is a feature, not a bug.
 
-## 3 уровня доказательств (evidence)
+## 3 evidence grades
 
-| Grade | Что считается |
-|-------|---------------|
-| E-claim | Заявление команды, твит, roadmap |
-| E-doc | Официальная документация, спецификация, исходный код |
-| E-chain | On-chain доказательство: транзакция, состояние контракта, задеплоенный верификатор |
+| Grade | What counts |
+|-------|-------------|
+| E-claim | Team statement, tweet, roadmap |
+| E-doc | Official documentation, specification, source code |
+| E-chain | On-chain evidence: transaction, contract state, deployed verifier |
 
-Правило MVP: **stage 3 нельзя поставить без хотя бы одного E-chain.**
-Stage 1–2 могут опираться на E-doc/E-claim, но каждый факт обязан иметь ссылку.
+MVP rule: **stage 3 requires at least one E-chain source.** Stages 1-2 may rest
+on E-doc/E-claim, but every fact must carry a link.
 
-## Формат публикации (data.js)
+## Data format (data.js)
 
-Каждый проект — объект в `data.js`. Поля: `id`, `project`, `type`, `network`,
-`asOf`, `summary`, `checks[]` (C1–C4: stage, evidence, notes, sources[]),
-`teamResponse`, `demo`. Сайт рендерит его без сборки.
+Each project is an object in `data.js`. Fields: `id`, `project`, `type`, `network`,
+`asOf`, `summary`, `checks[]` (C1-C4: stage, evidence, notes, sources[]),
+`teamResponse`, `demo`. The site renders it with no build step.
 
-## Что отложено (не делать в MVP)
+## Deferred (not in MVP)
 
-Из полного RFC-001 осознанно вырезано и откладывается до появления
-внешнего криптографа и первых клиентов:
+Cut deliberately from the full RFC-001, to be restored when a cryptography
+reviewer and first clients exist:
 
-- Раздельные профили Q / A / O → в MVP один агрегированный stage.
-- Уровни 4–5, критичность C1–C3, сценарии угроз Q1–Q3/A1–A2 → один stage 0–3.
-- E3 (независимое ревью криптографом) → появится, когда найдёшь ревьюера.
-- Метрики coverage/adoption → считаются вручную в тексте отчёта.
-- Threat Register (T0–TU) → отдельная страница позже.
-- JSON Schema, API, валидатор → RFC-002+.
+- Separate Q / A / O profiles -> one aggregate stage in MVP.
+- Levels 4-5, criticality C1-C3, threat scenarios Q1-Q3/A1-A2 -> one stage 0-3.
+- E3 (independent cryptography review) -> when a reviewer is found.
+- Coverage/adoption metrics -> computed manually in report text.
+- Threat Register (T0-TU) -> separate page later.
+- JSON Schema, API, validator -> RFC-002+.
 
-## Правило честности
+## Honesty rule
 
-Никаких сертификатов, никаких «quantum-safe ✓». Только: что проверено, чем
-подтверждено, что осталось неизвестным. U — это нормальный публичный ответ.
+No certificates, no "quantum-safe" badges. Only: what was checked, what confirms
+it, what remains unknown. U is a normal, publishable answer.

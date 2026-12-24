@@ -1,8 +1,8 @@
 // ============================================================
-// Quant Resilience — assessments data
-// Добавь новый проект: скопируй объект ниже, заполни поля.
-// Правила: stage 3 требует хотя бы одно source с grade "chain".
-// Неизвестное = stage null (показывается как U), а не 0.
+// Quant Resilience - assessments data
+// To add a project: copy the object below and fill in the fields.
+// Rules: stage 3 requires at least one source with grade "chain".
+// Unknown = stage null (rendered as U), not 0.
 // ============================================================
 
 const CRS_META = {
@@ -19,16 +19,16 @@ const ASSESSMENTS = [
     asOf: "2026-12-11",
     demo: true,
     summary:
-      "Демонстрационный вымышленный профиль, чтобы показать формат. Не рейтинг реального проекта.",
+      "Fictional demonstration profile showing the format. Not a rating of any real project.",
     checks: [
       {
         id: "C1",
         label: "User signatures",
         stage: 1,
         evidence: "doc",
-        notes: "Обычные EOA на ECDSA/secp256k1, публичные ключи раскрываются при трате. PQ-пути для пользователей нет.",
+        notes: "Plain EOAs on ECDSA/secp256k1; public keys exposed on first spend. No PQ path for users.",
         sources: [
-          { grade: "doc", url: "https://example.com/docs", note: "официальная документация" },
+          { grade: "doc", url: "https://example.com/docs", note: "official documentation" },
         ],
       },
       {
@@ -36,9 +36,9 @@ const ASSESSMENTS = [
         label: "Admin keys & governance",
         stage: 1,
         evidence: "chain",
-        notes: "Upgrade-право у 3/5 multisig; классическая криптография, PQ-плана нет.",
+        notes: "Upgrade authority held by a 3/5 multisig; classical cryptography, no PQ plan.",
         sources: [
-          { grade: "chain", url: "https://etherscan.io/address/0x0000000000000000000000000000000000000000", note: "адрес мультисига" },
+          { grade: "chain", url: "https://etherscan.io/address/0x0000000000000000000000000000000000000000", note: "multisig address" },
         ],
       },
       {
@@ -46,7 +46,7 @@ const ASSESSMENTS = [
         label: "Dependencies (bridges, L1)",
         stage: null,
         evidence: "claim",
-        notes: "Конфигурация моста не проверена — U.",
+        notes: "Bridge configuration not verified - U.",
         sources: [],
       },
       {
@@ -54,9 +54,9 @@ const ASSESSMENTS = [
         label: "Migration plan",
         stage: 0,
         evidence: "claim",
-        notes: "Опубликован только твит «we are quantum ready». Технического плана нет.",
+        notes: "Only a 'we are quantum ready' tweet published. No technical plan.",
         sources: [
-          { grade: "claim", url: "https://x.com/example", note: "заявление команды" },
+          { grade: "claim", url: "https://x.com/example", note: "team statement" },
         ],
       },
     ],

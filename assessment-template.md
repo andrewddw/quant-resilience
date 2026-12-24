@@ -1,31 +1,31 @@
-# Оценка проекта: <НАЗВАНИЕ>
+# Project assessment: <NAME>
 
-- Дата оценки: 
-- Оценщик: 
-- Тип проекта: (L1 / L2 / DeFi / мост / кошелёк)
-- Сеть + блок фиксации: 
+- Assessment date:
+- Assessor:
+- Project type: (L1 / L2 / DeFi / bridge / wallet)
+- Network + fixed block:
 
-## Проверки
+## Checks
 
-| Check | Stage (0–3) | Evidence (claim/doc/chain) | Notes | Sources (URL) |
+| Check | Stage (0-3) | Evidence (claim/doc/chain) | Notes | Sources (URL) |
 |-------|-------------|----------------------------|-------|---------------|
 | C1 User signatures |  |  |  |  |
 | C2 Admin keys & governance |  |  |  |  |
 | C3 Dependencies (bridges, L1) |  |  |  |  |
 | C4 Migration plan |  |  |  |  |
 
-## Правило
+## Rules
 
-- Stage 3 требует хотя бы одного источника E-chain (транзакция/состояние контракта).
-- Неизвестное — это U (null), а не 0 и не хороший балл.
-- Каждый факт со ссылкой. Никаких «quantum-safe» без доказательства.
+- Stage 3 requires at least one E-chain source (transaction / contract state).
+- Unknown is U (null), not 0 and not a good score.
+- Every fact with a link. No "quantum-safe" without evidence.
 
-## Итог (минимум по проверкам)
+## Result (minimum across checks)
 
-- Overall stage: 
-- Что осталось неизвестным: 
-- Что показать команде как список задач: 
+- Overall stage:
+- What remains unknown:
+- Task list to send to the team:
 
-## После заполнения
+## After filling in
 
-Добавь проект в `data.js` (скопируй demo-объект и заполни поля).
+Add the project to `data.js` (copy the demo object and fill in the fields).

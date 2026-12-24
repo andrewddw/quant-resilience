@@ -1,40 +1,40 @@
 # Quant Resilience
 
-Независимые профили криптографической готовности криптопроектов.
-Методология: [CRS-Lite v0.1](methodology.md) - упрощённая стартовая версия.
-Полная методология (дорожная карта): [docs/RFC-001-v0.1-full.md](docs/RFC-001-v0.1-full.md).
+Independent cryptographic readiness profiles for crypto projects.
+Methodology: [CRS-Lite v0.1](methodology.md) - simplified starting version.
+Full methodology (roadmap): [docs/RFC-001-v0.1-full.md](docs/RFC-001-v0.1-full.md).
 
-## Как это работает
+## How it works
 
-1. Открываешь [assessment-template.md](assessment-template.md), заполняешь 4 проверки по проекту.
-2. Добавляешь объект в [data.js](data.js).
-3. Открываешь [index.html](index.html) в браузере - профиль виден сразу.
+1. Fill in [assessment-template.md](assessment-template.md): 4 checks per project.
+2. Add the project object to [data.js](data.js).
+3. Open [index.html](index.html) in a browser - the profile renders immediately.
 
-Никакой сборки, фреймворков и серверов. Это осознанно: MVP должен
-обновляться за минуты, а не требовать разработчика.
+No build step, no framework, no server. This is deliberate: the MVP must be
+updatable in minutes, not blocked on hiring a developer.
 
-## Публикация (когда будет готово)
+## Publishing
 
-Самый простой путь — GitHub Pages: залей папку в репозиторий, включи
-Pages, и сайт доступен по адресу. Позже данные можно вынести в JSON и
-подключить API — это уже RFC-002.
+Simplest path - GitHub Pages: push this folder to a repository, enable Pages,
+and the site is live. Later the data can move to JSON behind an API - that is
+RFC-002 territory.
 
-## Правила честности
+## Honesty rules
 
-- Оценка проекта = минимум по 4 проверкам; один слабый компонент тянет вниз.
-- Неизвестное публикуется как U, а не как балл.
-- Stage 3 («Deployed») невозможен без on-chain доказательства.
-- Никаких сертификатов и «quantum-resistant ✓».
+- A project's score = minimum across the 4 checks; one weak component pulls everything down.
+- Unknowns are published as U, never as a score.
+- Stage 3 ("Deployed") is impossible without on-chain evidence.
+- No certificates, no "quantum-resistant" checkmarks.
 
-## Запланированные пересмотры
+## Scheduled re-checks
 
-- [outreach.ics](outreach.ics) - импортируй в календарь (двойной клик):
-  - 31 января 2027: проверка Lighter (цель команды: leanSPHINCS к концу января)
-  - 18 марта 2027: пересмотр оценки Aave (90 дней от базовой оценки 18.12.2026)
-- Досрочный пересмотр по триггеру: публичный PQ-инвентарь, смена ключей, запуск V4, решение по Arc.
+- [outreach.ics](outreach.ics) - import into your calendar (double-click):
+  - Jan 31, 2027: Lighter check (team target: leanSPHINCS by end of January)
+  - Mar 18, 2027: Aave reassessment (90 days from the 2026-12-18 baseline)
+- Early reassessment on trigger: public PQ inventory, key architecture change, V4 launch, Arc decision.
 
-## Что дальше (по триггеру, а не по календарю)
+## What's next (trigger-based, not calendar-based)
 
-- Появился внешний криптограф-ревьюер → добавляем E3 и раздельные профили Q/A/O.
-- Появились первые B2B-клиенты → формализуем JSON Schema и API.
-- Полный RFC-001 остаётся дорожной картой, ничего не выброшено.
+- An external cryptography reviewer joins -> add E3 and split profiles into Q/A/O.
+- First B2B clients appear -> formalize JSON Schema and API.
+- The full RFC-001 stays the roadmap; nothing was discarded.

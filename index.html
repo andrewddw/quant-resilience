@@ -78,8 +78,8 @@
   const STAGE_NAMES = ["0 · Unknown/none", "1 · Inventoried", "2 · Planned", "3 · Deployed"];
   const EV_NAMES = { claim: "E-claim", doc: "E-doc", chain: "E-chain" };
 
-  // Итог проекта = минимум по проверкам; null (U), если хотя бы одна неизвестна?
-  // По методологии: минимум из известных; если есть неизвестные C-проверки — показываем U-пометку.
+  // Project result = minimum across checks; null (U) when at least one check is unknown.
+  // Per methodology: minimum over known values; unknown checks add the U annotation.
   function overall(a) {
     const stages = a.checks.map(c => c.stage).filter(s => s !== null && s !== undefined);
     const hasUnknown = a.checks.some(c => c.stage === null || c.stage === undefined);

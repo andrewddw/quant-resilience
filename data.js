@@ -119,7 +119,13 @@ const ASSESSMENTS = [
         ],
       },
     ],
-    teamResponse: null,
+    teamResponse: {
+      date: "2026-12-24",
+      channel: "private (Twixy), via early-supporter relationship",
+      grade: "claim",
+      summary: "All 5 questions answered. PQ API-key signatures: public testnet first, production late Jan/early Feb 2027. Governance + batch commit/verify signatures guarded by Ethereum-hosted leanSPHINCS verifier, January. Calldata mode: instant but cost-infeasible, kept as fallback. On-chain final proof verification prototyped at ~6M gas; realistic path is periodic verification of aggregated proofs ('post-quantum finality'), longer-term.",
+      stageImpact: "none yet - private channel stays E-claim; re-assess at testnet launch (late Jan 2027)",
+    },
   },
   {
     id: "aave",

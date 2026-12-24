@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quant Resilience//CRS-Lite//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ethereum-acdc-20261222@quantresilience
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Ethereum: ACDC - решение PQ Gasper vs PQ Orbit
+DESCRIPTION:Ключевая развилка миграции консенсуса Ethereum. После решения: обновить оценку Ethereum (C2) и заметки в отчёте. Возможный инфоповод для поста в X.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:ACDC завтра: PQ Gasper vs PQ Orbit
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ethereum-glamsterdam-20270126@quantresilience
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Ethereum: Glamsterdam mainnet (epoch 505600, 14:40 UTC)
+DESCRIPTION:Mainnet-дата Glamsterdam (подтверждена ACDE #251). Проверить: что именно активировалось, влияние на PQ-регистрацию ключей (EIP-8483), паузу attester-slashings (EIP-8560). Обновить оценку Ethereum при необходимости.
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Glamsterdam через 3 дня
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aave-recheck-20270318@quantresilience
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Quant Resilience: пересмотр оценки Aave (90 дней)
+DESCRIPTION:Плановый пересмотр оценки Aave (CRS-Lite). Базовая оценка: 2026-12-18, итог Stage 0.\n\nТриггеры досрочного пересмотра:\n- публичный PQ-инвентарь или threat model от DAO\n- смена архитектуры governance-ключей (PQ/hybrid)\n- запуск V4 на mainnet\n- решение по Circle Arc\n\nМатериалы: docs/assessments/aave-2026-12-18.md, docs/outreach/aave-letter.md
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Aave recheck через неделю
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lighter-recheck-20270131@quantresilience
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Quant Resilience: проверка Lighter (цель команды - leanSPHINCS к концу января)
+DESCRIPTION:Публичная цель команды Lighter: leanSPHINCS API keys к концу января 2027. Проверить: появился ли публичный спек/тестнет/код, ответ команды на 5 вопросов, сдвиг stage C1/C4.\n\nМатериалы: docs/assessments/lighter-2026-12-18.md, docs/outreach/lighter-letter.md
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Lighter check через неделю
+END:VALARM
+END:VEVENT
+END:VCALENDAR

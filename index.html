@@ -122,6 +122,7 @@
       </div>
       ${a.summary ? `<div class="summary">${a.summary}</div>` : ""}
       ${a.report ? `<div class="sources"><a href="${a.report}">Full assessment report →</a></div>` : ""}
+      ${a.teamResponse ? `<div class="notes" style="margin-top:8px"><b>Team response (${a.teamResponse.date}, ${a.teamResponse.channel}, grade: ${a.teamResponse.grade}):</b> ${a.teamResponse.summary} Stage impact: ${a.teamResponse.stageImpact}.</div>` : ""}
       <div class="checks">${a.checks.map(checkHtml).join("")}</div>
     </div>`;
   }

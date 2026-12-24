@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quant Resilience — cryptographic readiness profiles</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #2d333b; --text: #e6edf3;
+    --muted: #8b949e; --accent: #58a6ff;
+    --s0: #6e7681; --s1: #d29922; --s2: #bc8cff; --s3: #3fb950; --u: #f85149;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font: 15px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 40px 20px 80px; }
+  header h1 { font-size: 28px; letter-spacing: -0.5px; }
+  header .tag { color: var(--muted); margin-top: 6px; }
+  .toolbar { display: flex; gap: 10px; margin: 24px 0 16px; }
+  .toolbar input {
+    flex: 1; background: var(--panel); border: 1px solid var(--border);
+    color: var(--text); border-radius: 8px; padding: 9px 12px; font-size: 14px;
+  }
+  .toolbar input:focus { outline: none; border-color: var(--accent); }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 14px; cursor: pointer; transition: border-color .15s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .card h2 { font-size: 18px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .demo-flag { background: #3d1e00; color: #ffa657; border: 1px solid #9e6a03; }
+  .checks { margin-top: 14px; display: none; }
+  .card.open .checks { display: block; }
+  .check { border-top: 1px solid var(--border); padding: 12px 0; }
+  .check:first-child { border-top: none; }
+  .check-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .check-label { font-weight: 600; min-width: 220px; }
+  .stage { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 6px; color: #fff; }
+  .st0 { background: var(--s0); } .st1 { background: var(--s1); color: #000; }
+  .st2 { background: var(--s2); color: #000; } .st3 { background: var(--s3); color: #000; }
+  .stU { background: transparent; border: 1px solid var(--u); color: var(--u); }
+  .ev { font-size: 12px; color: var(--muted); }
+  .notes { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+  .sources { margin-top: 4px; font-size: 13px; }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .summary { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 16px; }
+  footer a { color: var(--accent); }
+  .empty { color: var(--muted); text-align: center; padding: 40px 0; display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Quant Resilience</h1>
+    <div class="tag">Independent cryptographic readiness profiles for crypto projects · methodology <span id="metaName"></span> · updated <span id="metaUpdated"></span></div>
+  </header>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search projects…" autocomplete="off">
+  </div>
+
+  <div id="list"></div>
+  <div class="empty" id="empty">No matching projects.</div>
+
+  <footer>
+    Assessments show readiness stages per check — the weakest component defines the profile.
+    <b>U</b> = unverified. This is not a security certificate, not investment advice.
+    Methodology: <a href="methodology.md">CRS-Lite v0.1</a>.
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+  const STAGE_NAMES = ["0 · Unknown/none", "1 · Inventoried", "2 · Planned", "3 · Deployed"];
+  const EV_NAMES = { claim: "E-claim", doc: "E-doc", chain: "E-chain" };
+
+  // Итог проекта = минимум по проверкам; null (U), если хотя бы одна неизвестна?
+  // По методологии: минимум из известных; если есть неизвестные C-проверки — показываем U-пометку.
+  function overall(a) {
+    const stages = a.checks.map(c => c.stage).filter(s => s !== null && s !== undefined);
+    const hasUnknown = a.checks.some(c => c.stage === null || c.stage === undefined);
+    if (!stages.length) return { label: "U", cls: "stU", unknown: true };
+    const min = Math.min(...stages);
+    return { label: STAGE_NAMES[min], cls: "st" + min, unknown: hasUnknown };
+  }
+
+  function sourceHtml(s) {
+    if (!s || !s.length) return "";
+    return '<div class="sources">' + s.map(x =>
+      `<a href="${x.url}" target="_blank" rel="noopener">${x.url}</a>${x.note ? " — " + x.note : ""}`
+    ).join("<br>") + "</div>";
+  }
+
+  function checkHtml(c) {
+    const stageBadge = (c.stage === null || c.stage === undefined)
+      ? '<span class="stage stU">U · unverified</span>'
+      : `<span class="stage st${c.stage}">${STAGE_NAMES[c.stage]}</span>`;
+    return `<div class="check">
+      <div class="check-row">
+        <span class="check-label">${c.id}. ${c.label}</span>
+        ${stageBadge}
+        <span class="ev">${EV_NAMES[c.evidence] || ""}</span>
+      </div>
+      ${c.notes ? `<div class="notes">${c.notes}</div>` : ""}
+      ${sourceHtml(c.sources)}
+    </div>`;
+  }
+
+  function cardHtml(a) {
+    const o = overall(a);
+    return `<div class="card" data-id="${a.id}">
+      <div class="card-head">
+        <h2>${a.project} ${a.demo ? '<span class="badge demo-flag">DEMO</span>' : ""}</h2>
+        <span class="meta">${a.type} · ${a.network} · as of ${a.asOf}</span>
+      </div>
+      <div class="card-head" style="margin-top:8px">
+        <span class="stage ${o.cls}">${o.label}${o.unknown ? " (scope incomplete)" : ""}</span>
+      </div>
+      ${a.summary ? `<div class="summary">${a.summary}</div>` : ""}
+      ${a.report ? `<div class="sources"><a href="${a.report}">Full assessment report →</a></div>` : ""}
+      <div class="checks">${a.checks.map(checkHtml).join("")}</div>
+    </div>`;
+  }
+
+  const list = document.getElementById("list");
+  function render(filter) {
+    const f = (filter || "").toLowerCase();
+    const shown = ASSESSMENTS.filter(a =>
+      !f || a.project.toLowerCase().includes(f) || (a.type || "").toLowerCase().includes(f) || (a.network || "").toLowerCase().includes(f)
+    );
+    list.innerHTML = shown.map(cardHtml).join("");
+    document.getElementById("empty").style.display = shown.length ? "none" : "block";
+    list.querySelectorAll(".card").forEach(el =>
+      el.addEventListener("click", () => el.classList.toggle("open"))
+    );
+  }
+
+  document.getElementById("metaName").textContent = CRS_META.methodology;
+  document.getElementById("metaUpdated").textContent = CRS_META.updated;
+  document.getElementById("search").addEventListener("input", e => render(e.target.value));
+  render("");
+</script>
+</body>
+</html>

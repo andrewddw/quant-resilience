@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "methodology_version": "CRS-Lite v0.1",
+    "updated_at": "2026-12-18"
+  },
+  "project": {
+    "id": "lighter",
+    "name": "Lighter",
+    "type": "ZK Rollup perp DEX (Lighter Core + EVM sidecar)",
+    "network": "Ethereum L2",
+    "summary": "One of the first exchange L2s to publish a concrete PQ roadmap (3 Dec 2026). Hash-based batch proofs are the strongest component; governance multisigs and L1 dependencies remain classical.",
+    "report_url": "https://quant-resilience.xyz/assessments/lighter"
+  },
+  "assessments": [
+    {
+      "check_id": "C1",
+      "label": "User signatures",
+      "stage": 2,
+      "evidence": "doc",
+      "notes": "Master accounts owned by Ethereum L1 EOAs. API keys signed with ECgFp5 Schnorr or secp256k1 ECDSA. Batch proofs are already hash-based (Plonky2/Poseidon2+FRI). Team targets leanSPHINCS for API keys by end of Jan 2027.",
+      "sources": [
+        { "grade": "doc", "url": "https://docs.lighter.xyz/developers/getting-started/core-concepts", "note": "API keys: Schnorr or ECDSA" },
+        { "grade": "claim", "url": "https://x.com/Lighter_xyz/status/2128639083140583875", "note": "Post-Quantum Roadmap, 3 Dec 2026" },
+        { "grade": "chain", "url": "https://github.com/elliottech/lighter-go/pull/107", "note": "ECDSA API keys PR, 3 Dec 2026" }
+      ]
+    },
+    {
+      "check_id": "C2",
+      "label": "Admin keys & governance",
+      "stage": 1,
+      "evidence": "chain",
+      "notes": "Lighter Multisig 2 (3/5 Safe) and Security Council (4/7 Safe) — both classical ECDSA. PQ-multisig work started; no scheme or dates published.",
+      "sources": [
+        { "grade": "chain", "url": "https://ethbeat.org/layer2s/projects/lighter", "note": "governance addresses & roles" },
+        { "grade": "claim", "url": "https://x.com/Lighter_xyz/status/2128639083140583875", "note": "'working on post-quantum multisigs'" }
+      ]
+    },
+    {
+      "check_id": "C3",
+      "label": "Dependencies (L1, proofs)",
+      "stage": 1,
+      "evidence": "chain",
+      "notes": "Settlement/DA on Ethereum L1: ECDSA user accounts, BLS12-381 validators, KZG blob commitments. Team plans direct on-chain verification of hash proofs.",
+      "sources": [
+        { "grade": "doc", "url": "https://apidocs.lighter.xyz/docs/evm-technical-architecture", "note": "batch lifecycle, verifier" },
+        { "grade": "chain", "url": "https://pqtracker.xyz/chains/lighter/", "note": "external tracker: signature inventory" }
+      ]
+    },
+    {
+      "check_id": "C4",
+      "label": "Migration plan",
+      "stage": 2,
+      "evidence": "claim",
+      "notes": "Published roadmap (3 Dec 2026): hash-based batch proofs, leanSPHINCS for API keys (target end of Jan 2027), PQ governance multisigs, calldata option.",
+      "sources": [
+        { "grade": "claim", "url": "https://x.com/Lighter_xyz/status/2128639083140583875", "note": "official roadmap post" },
+        { "grade": "claim", "url": "https://pqtracker.xyz/updates/lighter-pq-roadmap-2026-12-03/", "note": "independent tracker: 'a plan, not yet a spec'" }
+      ]
+    }
+  ]
+}

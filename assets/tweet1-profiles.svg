@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <style>
+      text { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { fill: #e6edf3; font-size: 44px; font-weight: 700; }
+      .sub { fill: #8b949e; font-size: 22px; }
+      .colhead { fill: #8b949e; font-size: 19px; font-weight: 600; }
+      .proj { fill: #e6edf3; font-size: 30px; font-weight: 700; }
+      .ptype { fill: #8b949e; font-size: 17px; }
+      .badge-t { font-size: 20px; font-weight: 700; }
+      .legend { fill: #8b949e; font-size: 18px; }
+      .accent { fill: #58a6ff; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="675" fill="#0d1117"/>
+  <rect x="0" y="0" width="1200" height="6" fill="#58a6ff"/>
+
+  <text x="60" y="88" class="title">Quant Resilience</text>
+  <text x="60" y="126" class="sub">cryptographic readiness, checked not claimed - 4 checks per project</text>
+
+  <!-- column headers -->
+  <text x="380" y="208" class="colhead">User sigs</text>
+  <text x="555" y="208" class="colhead">Admin keys</text>
+  <text x="725" y="208" class="colhead">Dependencies</text>
+  <text x="895" y="208" class="colhead">Migration plan</text>
+  <text x="1058" y="208" class="colhead" fill="#e6edf3">Overall</text>
+
+  <line x1="60" y1="230" x2="1140" y2="230" stroke="#2d333b" stroke-width="1"/>
+
+  <!-- Ethereum row -->
+  <text x="60" y="298" class="proj">Ethereum</text>
+  <text x="60" y="326" class="ptype">L1 - public dated plan, live devnets</text>
+  <rect x="393" y="272" width="110" height="46" rx="10" fill="#bc8cff"/>
+  <text x="448" y="302" text-anchor="middle" class="badge-t" fill="#0d1117">Planned</text>
+  <rect x="568" y="272" width="110" height="46" rx="10" fill="#bc8cff"/>
+  <text x="623" y="302" text-anchor="middle" class="badge-t" fill="#0d1117">Planned</text>
+  <rect x="738" y="272" width="110" height="46" rx="10" fill="#bc8cff"/>
+  <text x="793" y="302" text-anchor="middle" class="badge-t" fill="#0d1117">Planned</text>
+  <rect x="908" y="272" width="110" height="46" rx="10" fill="#bc8cff"/>
+  <text x="963" y="302" text-anchor="middle" class="badge-t" fill="#0d1117">Planned</text>
+  <rect x="1030" y="272" width="110" height="46" rx="10" fill="none" stroke="#bc8cff" stroke-width="2"/>
+  <text x="1085" y="302" text-anchor="middle" class="badge-t" fill="#bc8cff">2 / 5</text>
+  <line x1="60" y1="352" x2="1140" y2="352" stroke="#2d333b" stroke-width="1"/>
+
+  <!-- Lighter row -->
+  <text x="60" y="418" class="proj">Lighter</text>
+  <text x="60" y="446" class="ptype">L2 perp DEX - roadmap Dec 2026, no spec yet</text>
+  <rect x="393" y="392" width="110" height="46" rx="10" fill="#bc8cff"/>
+  <text x="448" y="422" text-anchor="middle" class="badge-t" fill="#0d1117">Planned</text>
+  <rect x="568" y="392" width="110" height="46" rx="10" fill="#d29922"/>
+  <text x="623" y="422" text-anchor="middle" class="badge-t" fill="#0d1117">Inventory</text>
+  <rect x="738" y="392" width="110" height="46" rx="10" fill="#d29922"/>
+  <text x="793" y="422" text-anchor="middle" class="badge-t" fill="#0d1117">Inventory</text>
+  <rect x="908" y="392" width="110" height="46" rx="10" fill="#bc8cff"/>
+  <text x="963" y="422" text-anchor="middle" class="badge-t" fill="#0d1117">Planned</text>
+  <rect x="1030" y="392" width="110" height="46" rx="10" fill="none" stroke="#d29922" stroke-width="2"/>
+  <text x="1085" y="422" text-anchor="middle" class="badge-t" fill="#d29922">1 / 5</text>
+  <line x1="60" y1="472" x2="1140" y2="472" stroke="#2d333b" stroke-width="1"/>
+
+  <!-- Aave row -->
+  <text x="60" y="538" class="proj">Aave</text>
+  <text x="60" y="566" class="ptype">L1 DeFi - no published PQ position</text>
+  <rect x="393" y="512" width="110" height="46" rx="10" fill="#30363d"/>
+  <text x="448" y="542" text-anchor="middle" class="badge-t" fill="#8b949e">None</text>
+  <rect x="568" y="512" width="110" height="46" rx="10" fill="#30363d"/>
+  <text x="623" y="542" text-anchor="middle" class="badge-t" fill="#8b949e">None</text>
+  <rect x="738" y="512" width="110" height="46" rx="10" fill="#30363d"/>
+  <text x="793" y="542" text-anchor="middle" class="badge-t" fill="#8b949e">None</text>
+  <rect x="908" y="512" width="110" height="46" rx="10" fill="#30363d"/>
+  <text x="963" y="542" text-anchor="middle" class="badge-t" fill="#8b949e">None</text>
+  <rect x="1030" y="512" width="110" height="46" rx="10" fill="none" stroke="#6e7681" stroke-width="2"/>
+  <text x="1085" y="542" text-anchor="middle" class="badge-t" fill="#6e7681">0 / 5</text>
+
+  <!-- footer -->
+  <line x1="60" y1="596" x2="1140" y2="596" stroke="#2d333b" stroke-width="1"/>
+  <text x="60" y="634" class="legend">the weakest check defines the profile - every claim evidence-linked - unknowns published as U, never as a score</text>
+  <text x="60" y="662" class="legend accent">@AndrewD_0x - Quant Resilience</text>
+</svg>

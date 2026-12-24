@@ -1,0 +1,144 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Crypto Resilience Standard (CRS) Disclosure Schema",
+  "description": "A machine-readable format for projects to disclose their cryptographic primitives, exposure to quantum threats, and migration plans.",
+  "type": "object",
+  "required": [
+    "metadata",
+    "project",
+    "assessments"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "methodology_version",
+        "updated_at"
+      ],
+      "properties": {
+        "methodology_version": {
+          "type": "string",
+          "description": "Version of the CRS methodology used (e.g., CRS-Lite v0.1)"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date",
+          "description": "The date the disclosure was last updated (YYYY-MM-DD)"
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "network"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique machine-readable identifier for the project (e.g., 'lighter')"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full display name of the project"
+        },
+        "type": {
+          "type": "string",
+          "description": "Project category (e.g., 'ZK-Rollup Perp DEX', 'Lending Protocol')"
+        },
+        "network": {
+          "type": "string",
+          "description": "Primary network deployment (e.g., 'Ethereum L2')"
+        },
+        "summary": {
+          "type": "string",
+          "description": "A brief overview of the project's quantum posture"
+        },
+        "report_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to a detailed human-readable assessment report"
+        }
+      }
+    },
+    "assessments": {
+      "type": "array",
+      "description": "List of critical cryptographic checks",
+      "items": {
+        "type": "object",
+        "required": [
+          "check_id",
+          "label",
+          "stage",
+          "evidence",
+          "notes"
+        ],
+        "properties": {
+          "check_id": {
+            "type": "string",
+            "description": "Identifier of the check (e.g., 'C1' for User Signatures)"
+          },
+          "label": {
+            "type": "string",
+            "description": "Human-readable name of the check"
+          },
+          "stage": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 5,
+            "description": "Readiness stage: 0 (None) to 5 (Fully Migrated). null = Unknown/Unchecked."
+          },
+          "evidence": {
+            "type": "string",
+            "enum": [
+              "doc",
+              "chain",
+              "claim"
+            ],
+            "description": "The primary source of the evidence: 'doc' (official docs), 'chain' (on-chain data/code), 'claim' (unverified announcement/socials)"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Technical justification for the stage and evidence"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "grade",
+                "url"
+              ],
+              "properties": {
+                "grade": {
+                  "type": "string",
+                  "enum": [
+                    "doc",
+                    "chain",
+                    "claim"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "team_response": {
+      "type": "string",
+      "description": "Official response or clarification from the project team"
+    }
+  }
+}

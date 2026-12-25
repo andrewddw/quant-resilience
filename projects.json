@@ -1,13 +1,13 @@
 [
   {
-    "id": "lighter",
-    "disclosure_url": "examples/lighter-disclosure.json",
-    "demo": false
-  },
-  {
     "id": "demo-defi",
     "disclosure_url": "examples/demo-disclosure.json",
     "demo": true
+  },
+  {
+    "id": "lighter",
+    "disclosure_url": "examples/lighter-disclosure.json",
+    "demo": false
   },
   {
     "id": "aave",

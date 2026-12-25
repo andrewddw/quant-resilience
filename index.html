@@ -159,6 +159,8 @@
     const shown = ALL_PROJECTS.filter(a =>
       !f || a.project.name.toLowerCase().includes(f) || (a.project.type || "").toLowerCase().includes(f) || (a.project.network || "").toLowerCase().includes(f)
     );
+    // Demo profile is always pinned to the top, regardless of projects.json order.
+    shown.sort((a, b) => (b._isDemo ? 1 : 0) - (a._isDemo ? 1 : 0));
     list.innerHTML = shown.map(a => cardHtml(a, a._isDemo)).join("");
     document.getElementById("empty").style.display = shown.length ? "none" : "block";
     list.querySelectorAll(".card").forEach(el =>

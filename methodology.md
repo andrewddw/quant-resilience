@@ -64,4 +64,3 @@ This approach allows the standard to be adopted by other tools, auditors, and in
 - **No Badges:** We do not provide "Quantum-Safe" badges.
 - **U is OK:** "Unknown" (U) is a valid and honest answer when evidence is missing.
 - **No Certification Risk:** By focusing on *disclosure* rather than *certification*, the infrastructure avoids the reputational risk of "certifying" a system that is later broken. The responsibility for the accuracy of the disclosure lies with the project; the infrastructure's role is to verify the evidence.
-<EOF>

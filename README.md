@@ -44,3 +44,15 @@ RFC-002 territory.
 ## Development
 
 - [ROADMAP.md](ROADMAP.md) - phases, triggers and principles that must not change.
+
+## Integrity
+
+After any external edit (another model or tool), run:
+
+```bash
+python3 tools/check_consistency.py
+```
+
+It checks EOF artifacts, JSON validity, schema compliance, projects.json references,
+domain coverage (C1-C4), evidence rules (stage >= 1 needs doc/chain evidence) and
+report_url targets. Exit 0 = clean.

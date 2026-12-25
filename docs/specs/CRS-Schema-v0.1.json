@@ -149,7 +149,10 @@
       }
     },
     "team_response": {
-      "type": "string",
+      "type": [
+        "string",
+        "null"
+      ],
       "description": "Official response or supplementary information provided by the project team."
     }
   }

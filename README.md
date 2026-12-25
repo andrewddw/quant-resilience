@@ -38,3 +38,6 @@ RFC-002 territory.
 - An external cryptography reviewer joins -> add E3 and split profiles into Q/A/O.
 - First B2B clients appear -> formalize JSON Schema and API.
 - The full RFC-001 stays the roadmap; nothing was discarded.
+## Development
+
+- [ROADMAP.md](ROADMAP.md) - phases, triggers and principles that must not change.

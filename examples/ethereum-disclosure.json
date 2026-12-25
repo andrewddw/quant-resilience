@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "standard_version": "0.1.0",
+    "updated_at": "2026-12-24",
+    "disclosed_by": "Independent Analysis (Andrew D.)"
+  },
+  "project": {
+    "id": "ethereum",
+    "name": "Ethereum",
+    "type": "L1, PoS (baseline anchor for all other assessments)",
+    "network": "Ethereum mainnet",
+    "summary": "The reference case: EF runs a public, dated, code-level PQ plan (pq.ethereum.org, updated daily). Hash-based migration targets H1 2027; devnets with leanSPHINCS/XMSS signatures are live. Stage 3 awaits mainnet fork (Hegotá, target Q1 2027). Every other profile's effective readiness is bounded by this timeline.",
+    "report_url": "https://andrewddw.github.io/quant-resilience/docs/assessments/ethereum-2026-12-19.md",
+    "scope_complete": true,
+    "scope_note": "Scope = published plans, EIPs and devnets; fork dates provisional by nature"
+  },
+  "disclosures": [
+    {
+      "domain_id": "C1",
+      "domain_label": "User signatures",
+      "stage": 2,
+      "evidence_grade": "chain",
+      "justification": "ECDSA/secp256k1 today. Migration designed: EIP-8141 frame transactions with leanSPHINCS, account migration EIP-7851/8151. Daisugi devnet live since Nov 18, 2026 testing quantum-safe user transactions. Target: Hegotá mainnet Q1 2027 (EF) / H1 2027 (Ethlabs).",
+      "evidence_sources": [
+        {
+          "grade": "chain",
+          "url": "https://daisugi.fyi/",
+          "note": "live devnet: leanSPHINCS signatures"
+        },
+        {
+          "grade": "doc",
+          "url": "https://pq.ethereum.org/plan",
+          "note": "official plan, updated daily"
+        }
+      ]
+    },
+    {
+      "domain_id": "C2",
+      "domain_label": "Admin keys & governance",
+      "stage": 2,
+      "evidence_grade": "chain",
+      "justification": "Validator keys: BLS12-381 today. Plan: leanXMSS hash-based keys, EIP-8483 registration; devnets running XMSS validators since Nov 23. Consensus design open: PQ Gasper vs PQ Orbit. No traditional multisig admin; EF/core-dev governance is informal.",
+      "evidence_sources": [
+        {
+          "grade": "chain",
+          "url": "https://dora.orb-devnet-0.ethpandaops.io/",
+          "note": "live consensus devnet explorer: ~45k validators (Dec 24)"
+        },
+        {
+          "grade": "doc",
+          "url": "https://pq.ethereum.org/faq",
+          "note": "validator key migration, EIP-8483"
+        }
+      ]
+    },
+    {
+      "domain_id": "C3",
+      "domain_label": "Dependencies",
+      "stage": 2,
+      "evidence_grade": "doc",
+      "justification": "Ethereum is the anchor itself: no external L1. Data layer: KZG (pairing) planned to move to hash-based commitments + STARKs. Sequencing risk: two consensus paths not yet chosen; fork dates provisional.",
+      "evidence_sources": [
+        {
+          "grade": "doc",
+          "url": "https://pq.ethereum.org/transition",
+          "note": "layer-by-layer transition map"
+        }
+      ]
+    },
+    {
+      "domain_id": "C4",
+      "domain_label": "Migration plan",
+      "stage": 2,
+      "evidence_grade": "chain",
+      "justification": "Public dated plan with fork sequence (Hegotá Q1 2027 -> Izar Apr/Aug 2027 -> J*), live devnets with public explorers, public code (leanVM, consensus-specs v1.7.0). Dates accelerated twice: Sep 2029 -> Dec 2028 -> H1 2027.",
+      "evidence_sources": [
+        {
+          "grade": "chain",
+          "url": "https://pq.ethereum.org/updates",
+          "note": "decision log: ACDE #251, Glamsterdam date"
+        },
+        {
+          "grade": "chain",
+          "url": "https://github.com/leanEthereum/leanVM",
+          "note": "public aggregation code"
+        }
+      ]
+    }
+  ],
+  "team_response": null
+}

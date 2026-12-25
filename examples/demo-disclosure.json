@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "standard_version": "0.1.0",
+    "updated_at": "2026-12-11",
+    "disclosed_by": "Demo"
+  },
+  "project": {
+    "id": "demo-defi",
+    "name": "Example DeFi Protocol",
+    "type": "DeFi (EVM)",
+    "network": "Ethereum",
+    "summary": "Fictional demonstration profile showing the format. Not a rating of any real project.",
+    "scope_complete": true
+  },
+  "disclosures": [
+    {
+      "domain_id": "C1",
+      "domain_label": "User signatures",
+      "stage": 1,
+      "evidence_grade": "doc",
+      "justification": "Plain EOAs on ECDSA/secp256k1; public keys exposed on first spend. No PQ path for users.",
+      "evidence_sources": [
+        {
+          "grade": "doc",
+          "url": "https://example.com/docs",
+          "note": "official documentation"
+        }
+      ]
+    },
+    {
+      "domain_id": "C2",
+      "domain_label": "Admin keys & governance",
+      "stage": 1,
+      "evidence_grade": "chain",
+      "justification": "Upgrade authority held by a 3/5 multisig; classical cryptography, no PQ plan.",
+      "evidence_sources": [
+        {
+          "grade": "chain",
+          "url": "https://etherscan.io/address/0x0000000000000000000000000000000000000000",
+          "note": "multisig address"
+        }
+      ]
+    },
+    {
+      "domain_id": "C3",
+      "domain_label": "Dependencies (bridges, L1)",
+      "stage": null,
+      "evidence_grade": "claim",
+      "justification": "Bridge configuration not verified - U.",
+      "evidence_sources": []
+    },
+    {
+      "domain_id": "C4",
+      "domain_label": "Migration plan",
+      "stage": 0,
+      "evidence_grade": "claim",
+      "justification": "Only a 'we are quantum ready' tweet published. No technical plan.",
+      "evidence_sources": [
+        {
+          "grade": "claim",
+          "url": "https://x.com/example",
+          "note": "team statement"
+        }
+      ]
+    }
+  ]
+}

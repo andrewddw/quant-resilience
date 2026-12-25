@@ -7,11 +7,14 @@ Full methodology (roadmap): [docs/RFC-001-v0.1-full.md](docs/RFC-001-v0.1-full.m
 ## How it works
 
 1. Fill in [assessment-template.md](assessment-template.md): 4 checks per project.
-2. Add the project object to [data.js](data.js).
-3. Open [index.html](index.html) in a browser - the profile renders immediately.
+2. Create `examples/<id>-disclosure.json` following [docs/specs/CRS-Schema-v0.1.json](docs/specs/CRS-Schema-v0.1.json), then validate:
+   `python3 tools/validator.py docs/specs/CRS-Schema-v0.1.json examples/<id>-disclosure.json`
+3. Register the project in [projects.json](projects.json).
+4. Local preview: `python3 -m http.server` in this folder, then open http://localhost:8000
+   (the site fetches JSON, so file:// will not work locally; GitHub Pages serves it fine).
 
-No build step, no framework, no server. This is deliberate: the MVP must be
-updatable in minutes, not blocked on hiring a developer.
+No build step, no framework. Data lives in per-project disclosure JSON files -
+the same format projects can publish on their own sites (that is the standard).
 
 ## Publishing
 

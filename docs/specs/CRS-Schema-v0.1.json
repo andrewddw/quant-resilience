@@ -1,29 +1,33 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Crypto Resilience Standard (CRS) Disclosure Schema",
-  "description": "A machine-readable format for projects to disclose their cryptographic primitives, exposure to quantum threats, and migration plans.",
+  "description": "A machine-readable standard for projects to disclose their cryptographic primitives, quantum threat exposure, and migration plans. This format enables independent verification of a project's quantum resilience posture.",
   "type": "object",
   "required": [
     "metadata",
     "project",
-    "assessments"
+    "disclosures"
   ],
   "properties": {
     "metadata": {
       "type": "object",
       "required": [
-        "methodology_version",
+        "standard_version",
         "updated_at"
       ],
       "properties": {
-        "methodology_version": {
+        "standard_version": {
           "type": "string",
-          "description": "Version of the CRS methodology used (e.g., CRS-Lite v0.1)"
+          "description": "Version of the CRS Standard used (e.g., '0.1.0')."
         },
         "updated_at": {
           "type": "string",
           "format": "date",
-          "description": "The date the disclosure was last updated (YYYY-MM-DD)"
+          "description": "The date the disclosure was last updated (YYYY-MM-DD)."
+        },
+        "disclosed_by": {
+          "type": "string",
+          "description": "The entity or individual who published this disclosure (e.g., 'Lighter Core Team' or 'Independent Auditor')."
         }
       }
     },
@@ -38,51 +42,59 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique machine-readable identifier for the project (e.g., 'lighter')"
+          "description": "Unique machine-readable identifier for the project (e.g., 'lighter')."
         },
         "name": {
           "type": "string",
-          "description": "Full display name of the project"
+          "description": "Full display name of the project."
         },
         "type": {
           "type": "string",
-          "description": "Project category (e.g., 'ZK-Rollup Perp DEX', 'Lending Protocol')"
+          "description": "Project category (e.g., 'ZK-Rollup Perp DEX', 'Lending Protocol')."
         },
         "network": {
           "type": "string",
-          "description": "Primary network deployment (e.g., 'Ethereum L2')"
+          "description": "Primary network deployment (e.g., 'Ethereum L2')."
         },
         "summary": {
           "type": "string",
-          "description": "A brief overview of the project's quantum posture"
+          "description": "A high-level summary of the project's quantum resilience posture."
         },
         "report_url": {
           "type": "string",
           "format": "uri",
-          "description": "URL to a detailed human-readable assessment report"
+          "description": "URL to the detailed human-readable assessment or transparency report."
+        },
+        "scope_complete": {
+          "type": "boolean",
+          "description": "Whether the assessed scope is complete: all critical paths inventoried and verified within the stated assessment scope. Independent of individual stage values; false renders a 'scope incomplete' flag regardless of U statuses."
+        },
+        "scope_note": {
+          "type": "string",
+          "description": "When scope_complete is false, lists what remains unverified (shown as a tooltip on the scope flag)."
         }
       }
     },
-    "assessments": {
+    "disclosures": {
       "type": "array",
-      "description": "List of critical cryptographic checks",
+      "description": "Detailed disclosure of readiness across critical domains.",
       "items": {
         "type": "object",
         "required": [
-          "check_id",
-          "label",
+          "domain_id",
+          "domain_label",
           "stage",
-          "evidence",
-          "notes"
+          "evidence_grade",
+          "justification"
         ],
         "properties": {
-          "check_id": {
+          "domain_id": {
             "type": "string",
-            "description": "Identifier of the check (e.g., 'C1' for User Signatures)"
+            "description": "Identifier of the disclosure domain (e.g., 'C1' for User Signatures)."
           },
-          "label": {
+          "domain_label": {
             "type": "string",
-            "description": "Human-readable name of the check"
+            "description": "Human-readable label for the domain."
           },
           "stage": {
             "type": [
@@ -91,22 +103,22 @@
             ],
             "minimum": 0,
             "maximum": 5,
-            "description": "Readiness stage: 0 (None) to 5 (Fully Migrated). null = Unknown/Unchecked."
+            "description": "Readiness stage: 0 (None) to 5 (Resilient). null = Unknown/Not Disclosed."
           },
-          "evidence": {
+          "evidence_grade": {
             "type": "string",
             "enum": [
+              "claim",
               "doc",
-              "chain",
-              "claim"
+              "chain"
             ],
-            "description": "The primary source of the evidence: 'doc' (official docs), 'chain' (on-chain data/code), 'claim' (unverified announcement/socials)"
+            "description": "The grade of the primary evidence provided: 'claim' (statement), 'doc' (official documentation), 'chain' (on-chain proof)."
           },
-          "notes": {
+          "justification": {
             "type": "string",
-            "description": "Technical justification for the stage and evidence"
+            "description": "Technical explanation for the assigned stage and evidence grade."
           },
-          "sources": {
+          "evidence_sources": {
             "type": "array",
             "items": {
               "type": "object",
@@ -118,9 +130,9 @@
                 "grade": {
                   "type": "string",
                   "enum": [
+                    "claim",
                     "doc",
-                    "chain",
-                    "claim"
+                    "chain"
                   ]
                 },
                 "url": {
@@ -138,7 +150,7 @@
     },
     "team_response": {
       "type": "string",
-      "description": "Official response or clarification from the project team"
+      "description": "Official response or supplementary information provided by the project team."
     }
   }
 }

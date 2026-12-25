@@ -31,6 +31,7 @@
   .meta { color: var(--muted); font-size: 13px; }
   .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
   .demo-flag { background: #3d1e00; color: #ffa657; border: 1px solid #9e6a03; }
+  .scope-flag { background: transparent; color: var(--u); border: 1px solid var(--u); cursor: help; margin-left: 8px; }
   .checks { margin-top: 14px; display: none; }
   .card.open .checks { display: block; }
   .check { border-top: 1px solid var(--border); padding: 12px 0; }
@@ -73,19 +74,18 @@
   </footer>
 </div>
 
-<script src="data.js"></script>
 <script>
   const STAGE_NAMES = ["0 · Unknown/none", "1 · Inventoried", "2 · Planned", "3 · Deployed"];
   const EV_NAMES = { claim: "E-claim", doc: "E-doc", chain: "E-chain" };
 
-  // Project result = minimum across checks; null (U) when at least one check is unknown.
-  // Per methodology: minimum over known values; unknown checks add the U annotation.
+  let ALL_PROJECTS = [];
+
   function overall(a) {
-    const stages = a.checks.map(c => c.stage).filter(s => s !== null && s !== undefined);
-    const hasUnknown = a.checks.some(c => c.stage === null || c.stage === undefined);
+    const stages = a.disclosures.map(d => d.stage).filter(s => s !== null && s !== undefined);
+    const hasUnknown = a.disclosures.some(d => d.stage === null || d.stage === undefined);
     if (!stages.length) return { label: "U", cls: "stU", unknown: true };
     const min = Math.min(...stages);
-    return { label: STAGE_NAMES[min], cls: "st" + min, unknown: hasUnknown };
+    return { label: STAGE_NAMES[min] || `S${min}`, cls: "st" + min, unknown: hasUnknown };
   }
 
   function sourceHtml(s) {
@@ -98,52 +98,77 @@
   function checkHtml(c) {
     const stageBadge = (c.stage === null || c.stage === undefined)
       ? '<span class="stage stU">U · unverified</span>'
-      : `<span class="stage st${c.stage}">${STAGE_NAMES[c.stage]}</span>`;
+      : `<span class="stage st${c.stage}">${STAGE_NAMES[c.stage] || `S${c.stage}`}</span>`;
     return `<div class="check">
       <div class="check-row">
-        <span class="check-label">${c.id}. ${c.label}</span>
+        <span class="check-label">${c.domain_id}. ${c.domain_label}</span>
         ${stageBadge}
-        <span class="ev">${EV_NAMES[c.evidence] || ""}</span>
+        <span class="ev">${EV_NAMES[c.evidence_grade] || ""}</span>
       </div>
-      ${c.notes ? `<div class="notes">${c.notes}</div>` : ""}
-      ${sourceHtml(c.sources)}
+      ${c.justification ? `<div class="notes">${c.justification}</div>` : ""}
+      ${sourceHtml(c.evidence_sources)}
     </div>`;
   }
 
-  function cardHtml(a) {
+  function cardHtml(a, isDemo) {
     const o = overall(a);
-    return `<div class="card" data-id="${a.id}">
+    return `<div class="card" data-id="${a.project.id}">
       <div class="card-head">
-        <h2>${a.project} ${a.demo ? '<span class="badge demo-flag">DEMO</span>' : ""}</h2>
-        <span class="meta">${a.type} · ${a.network} · as of ${a.asOf}</span>
+        <h2>${a.project.name} ${isDemo ? '<span class="badge demo-flag">DEMO</span>' : ""}</h2>
+        <span class="meta">${a.project.type} · ${a.project.network} · as of ${a.metadata.updated_at}</span>
       </div>
       <div class="card-head" style="margin-top:8px">
-        <span class="stage ${o.cls}">${o.label}${o.unknown ? " (scope incomplete)" : ""}</span>
+        <span class="stage ${o.cls}">${o.label}</span>
+        ${a.project.scope_complete === false ? `<span class="badge scope-flag" title="${a.project.scope_note || ""}">scope incomplete</span>` : ""}
       </div>
-      ${a.summary ? `<div class="summary">${a.summary}</div>` : ""}
-      ${a.report ? `<div class="sources"><a href="${a.report}">Full assessment report →</a></div>` : ""}
-      ${a.teamResponse ? `<div class="notes" style="margin-top:8px"><b>Team response (${a.teamResponse.date}, ${a.teamResponse.channel}, grade: ${a.teamResponse.grade}):</b> ${a.teamResponse.summary} Stage impact: ${a.teamResponse.stageImpact}.</div>` : ""}
-      <div class="checks">${a.checks.map(checkHtml).join("")}</div>
+      ${a.project.summary ? `<div class="summary">${a.project.summary}</div>` : ""}
+      ${a.project.report_url ? `<div class="sources"><a href="${a.project.report_url}">Full assessment report →</a></div>` : ""}
+      ${a.team_response ? `<div class="notes" style="margin-top:8px"><b>Team response:</b> ${a.team_response}</div>` : ""}
+      <div class="checks">${a.disclosures.map(checkHtml).join("")}</div>
     </div>`;
   }
 
-  const list = document.getElementById("list");
+  async function init() {
+    try {
+      const res = await fetch("projects.json");
+      const projectList = await res.json();
+      
+      const projectData = await Promise.all(projectList.map(async p => {
+        const dRes = await fetch(p.disclosure_url);
+        const disclosure = await dRes.json();
+        return { ...disclosure, _isDemo: p.demo };
+      }));
+
+      ALL_PROJECTS = projectData;
+      
+      // Use first project for meta if available
+      if (ALL_PROJECTS.length) {
+        document.getElementById("metaName").textContent = "CRS-Lite v0.1";
+        document.getElementById("metaUpdated").textContent = ALL_PROJECTS[0].metadata.updated_at;
+      }
+
+      render("");
+    } catch (e) {
+      console.error("Error loading projects:", e);
+      document.getElementById("list").innerHTML = `<div class="empty" style="display:block">Error loading data. Please check console.</div>`;
+    }
+  }
+
   function render(filter) {
     const f = (filter || "").toLowerCase();
-    const shown = ASSESSMENTS.filter(a =>
-      !f || a.project.toLowerCase().includes(f) || (a.type || "").toLowerCase().includes(f) || (a.network || "").toLowerCase().includes(f)
+    const shown = ALL_PROJECTS.filter(a =>
+      !f || a.project.name.toLowerCase().includes(f) || (a.project.type || "").toLowerCase().includes(f) || (a.project.network || "").toLowerCase().includes(f)
     );
-    list.innerHTML = shown.map(cardHtml).join("");
+    list.innerHTML = shown.map(a => cardHtml(a, a._isDemo)).join("");
     document.getElementById("empty").style.display = shown.length ? "none" : "block";
     list.querySelectorAll(".card").forEach(el =>
       el.addEventListener("click", () => el.classList.toggle("open"))
     );
   }
 
-  document.getElementById("metaName").textContent = CRS_META.methodology;
-  document.getElementById("metaUpdated").textContent = CRS_META.updated;
+  const list = document.getElementById("list");
   document.getElementById("search").addEventListener("input", e => render(e.target.value));
-  render("");
+  init();
 </script>
 </body>
 </html>

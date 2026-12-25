@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "standard_version": "0.1.0",
+    "updated_at": "2026-12-18",
+    "disclosed_by": "Independent Analysis (Andrew D.)"
+  },
+  "project": {
+    "id": "aave",
+    "name": "Aave",
+    "type": "DeFi lending protocol (EVM, 19+ networks)",
+    "network": "Ethereum L1 (+ multichain)",
+    "summary": "The largest lending protocol has zero project-published PQ work: no inventory, no threat model, no roadmap. All user ops and governance rely on exposed ECDSA keys. Strong classical security (345+ audit days for V4) provides no quantum assurance. Notable: V4 rollout window and Arc (PQ whitepaper) exploration are the opening to engage the DAO.",
+    "report_url": "https://andrewddw.github.io/quant-resilience/docs/assessments/aave-2026-12-18.md",
+    "scope_complete": false,
+    "scope_note": "Multisig thresholds across 19+ networks not verified on-chain directly; private PQ work unknown until DAO responds"
+  },
+  "disclosures": [
+    {
+      "domain_id": "C1",
+      "domain_label": "User signatures",
+      "stage": 0,
+      "evidence_grade": "claim",
+      "justification": "Inherits Ethereum secp256k1 ECDSA for all user operations across all EVM deployments. Pubkeys permanently exposed after first spend. No PQ or hybrid path. No project-published inventory; third-party inventories exist (QRI, StablePQC, PQBeat).",
+      "evidence_sources": [
+        {
+          "grade": "claim",
+          "url": "https://qrindex.org/projects/aave",
+          "note": "QRI assessment, Jun 2026"
+        },
+        {
+          "grade": "doc",
+          "url": "https://aave.com/docs",
+          "note": "standard EVM account model"
+        }
+      ]
+    },
+    {
+      "domain_id": "C2",
+      "domain_label": "Admin keys & governance",
+      "stage": 0,
+      "evidence_grade": "chain",
+      "justification": "All governance multisigs are classical ECDSA with exposed pubkeys: Protocol Emergency Guardian 4/7, Governance Emergency Guardian 5/9, Risk Steward 1/1 (Chaos Labs), GHO Stewards 3/4, Rewards Multisig 3/4. May 2026 signer rotation retained ECDSA architecture. DAO vote + timelock gives a theoretical contract-upgrade path, but the upgrade path itself is quantum-vulnerable.",
+      "evidence_sources": [
+        {
+          "grade": "chain",
+          "url": "https://aave.com/docs/ecosystem/governance",
+          "note": "governance structure"
+        },
+        {
+          "grade": "chain",
+          "url": "https://governance.aave.com/t/aave-emergency-guardian-protocol-signer-rotation/24944",
+          "note": "May 2026 rotation, ECDSA retained"
+        }
+      ]
+    },
+    {
+      "domain_id": "C3",
+      "domain_label": "Dependencies (L1, oracles, bridges)",
+      "stage": 0,
+      "evidence_grade": "claim",
+      "justification": "Settlement/DA on Ethereum L1 (ECDSA users). Chainlink feeds secured by ECDSA oracle operator keys. V4 Cross-Chain Liquidity Layer adds classical bridge dependencies; V1/V2/V3 coexist with active V2 markets and no deprecation plan. Exploring Circle Arc (PQ whitepaper, May 2026) - awareness signal, not protection.",
+      "evidence_sources": [
+        {
+          "grade": "claim",
+          "url": "https://qrindex.org/projects/aave",
+          "note": "oracle and cross-chain cascade analysis"
+        },
+        {
+          "grade": "doc",
+          "url": "https://governance.aave.com/t/arfc-aave-risk-framework/25114",
+          "note": "Risk Framework ARFC: MPC disclosure rules (operational, not PQ)"
+        }
+      ]
+    },
+    {
+      "domain_id": "C4",
+      "domain_label": "Migration plan",
+      "stage": 0,
+      "evidence_grade": "claim",
+      "justification": "No public PQ inventory, threat model, roadmap or forum discussion as of this assessment. Cross-checked against QRI (Jun 2026): consistent.",
+      "evidence_sources": [
+        {
+          "grade": "claim",
+          "url": "https://qrindex.org/projects/aave",
+          "note": "'no quantum migration roadmap exists'"
+        },
+        {
+          "grade": "claim",
+          "url": "https://governance.aave.com/",
+          "note": "forum search: no PQ threads found"
+        }
+      ]
+    }
+  ],
+  "team_response": null
+}

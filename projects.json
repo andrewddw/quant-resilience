@@ -1,0 +1,22 @@
+[
+  {
+    "id": "lighter",
+    "disclosure_url": "examples/lighter-disclosure.json",
+    "demo": false
+  },
+  {
+    "id": "demo-defi",
+    "disclosure_url": "examples/demo-disclosure.json",
+    "demo": true
+  },
+  {
+    "id": "aave",
+    "disclosure_url": "examples/aave-disclosure.json",
+    "demo": false
+  },
+  {
+    "id": "ethereum",
+    "disclosure_url": "examples/ethereum-disclosure.json",
+    "demo": false
+  }
+]

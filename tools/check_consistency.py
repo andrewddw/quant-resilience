@@ -89,6 +89,17 @@ for name, d in disclosures.items():
                 if x.get("domain_id") in ("C2", "C3"):
                     problems.append(f"{name}/{x.get('domain_id')}: stage {st} but only claim-grade evidence")
 
+# 5b. cross-file metadata consistency: standard_version must be identical everywhere
+versions = set()
+for name, d in disclosures.items():
+    v = d.get("metadata", {}).get("standard_version")
+    if v is None:
+        problems.append(f"{name}: metadata.standard_version missing")
+    else:
+        versions.add(v)
+if len(versions) > 1:
+    problems.append(f"metadata contradiction: different standard_version values across disclosures: {sorted(versions)}")
+
 # 6. report_url -> local file
 for name, d in disclosures.items():
     url = d.get("project", {}).get("report_url", "")

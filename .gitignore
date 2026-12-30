@@ -1,5 +1,5 @@
-# .gitignore - приватные файлы не публикуем
-docs/outreach/          # черновики писем с заметками
-outreach.ics            # личный календарь пересмотров
-docs/deploy.md          # внутренние git-инструкции
+# Приватные файлы - не публикуем (комментарии только на отдельных строках!)
+docs/outreach/
+outreach.ics
+docs/deploy.md
 .DS_Store

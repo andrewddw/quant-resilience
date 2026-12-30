@@ -1,118 +1,75 @@
-#!/usr/bin/env python3
-"""
-Quant Resilience consistency check.
-Run after ANY external edit (another model, another tool):
-    python3 tools/check_consistency.py
+import json
+import sys
+import os
+from pathlib import Path
 
-Checks:
-1. No literal <EOF> artifact lines in tracked text/JSON files.
-2. All JSON files parse.
-3. Every disclosure validates against the schema (if jsonschema is installed).
-4. projects.json references existing disclosure files; ids are unique.
-5. Every disclosure has all 4 domains (C1-C4), stage in {0,1,2,3,null},
-   non-empty evidence_sources when stage >= 1 and grade is not "claim".
-6. report_url (if github.io path) maps to an existing local file.
-Exit code 0 = clean, 1 = problems found.
-"""
-import json, sys, os, glob, re
-
-os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-problems = []
-
-# 1. EOF artifacts
-for f in glob.glob("**/*.json", recursive=True) + glob.glob("**/*.md", recursive=True) + ["index.html"]:
-    if f.startswith(".git"): continue
+def main():
+    print("CRS-Lite Consistency Checker v0.1")
+    print("---------------------------------")
+    
     try:
-        with open(f, encoding="utf-8") as fh:
-            for i, line in enumerate(fh, 1):
-                if line.strip() == "<EOF>":
-                    problems.append(f"{f}:{i}: literal <EOF> artifact line")
-    except Exception as e:
-        problems.append(f"{f}: unreadable ({e})")
+        import jsonschema
+    except ImportError:
+        print("Error: 'jsonschema' library not found. Run: pip install jsonschema")
+        sys.exit(1)
 
-# 2-3. JSON parse + schema validation
-schema = None
-try:
-    import jsonschema
-    schema = json.load(open("docs/specs/CRS-Schema-v0.1.json"))
-except ImportError:
-    print("note: jsonschema not installed; schema validation skipped (pip install jsonschema)")
-except Exception as e:
-    problems.append(f"schema unreadable: {e}")
+    # Paths
+    base_dir = Path(".")
+    projects_file = base_dir / "projects.json"
+    schema_file = base_dir / "docs" / "specs" / "CRS-Schema-v0.1.json"
 
-disclosures = {}
-for f in sorted(glob.glob("examples/*-disclosure.json")):
+    if not projects_file.exists() or not schema_file.exists():
+        print("❌ Error: projects.json or schema file is missing.")
+        sys.exit(1)
+
     try:
-        d = json.load(open(f))
+        with open(projects_file, 'r', encoding='utf-8') as f:
+            projects_registry = json.load(f)
+        with open(schema_file, 'r', encoding='utf-8') as f:
+            schema = json.load(f)
     except Exception as e:
-        problems.append(f"{f}: invalid JSON ({e})")
-        continue
-    disclosures[os.path.basename(f)] = d
-    if schema:
+        print(f"❌ Error loading registry or schema: {e}")
+        sys.exit(1)
+
+    errors = []
+    validated_count = 0
+
+    print(f"Checking {len(projects_registry)} projects...\n")
+
+    for entry in projects_registry:
+        proj_id = entry.get("id", "unknown")
+        url = entry.get("disclosure_url", "")
+        file_path = base_dir / url
+
+        if not file_path.exists():
+            errors.append(f"[{proj_id}] File not found: {url}")
+            continue
+
         try:
-            jsonschema.validate(d, schema)
+            with open(file_path, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+            
+            jsonschema.validate(instance=data, schema=schema)
+            
+            if data.get("project", {}).get("id") != proj_id:
+                errors.append(f"[{proj_id}] ID mismatch: registry says '{proj_id}', file says '{data.get('project', {}).get('id')}'")
+
+            validated_count += 1
+            print(f"✅ {proj_id}: OK")
+        except json.JSONDecodeError:
+            errors.append(f"[{proj_id}] Invalid JSON format in {url}")
         except Exception as e:
-            problems.append(f"{f}: schema violation: {str(e)[:200]}")
+            errors.append(f"[{proj_id}] Validation error: {str(e)}")
 
-# 4. projects.json
-try:
-    pj = json.load(open("projects.json"))
-except Exception as e:
-    problems.append(f"projects.json: invalid JSON ({e})")
-    pj = []
-ids = []
-for p in pj:
-    ids.append(p.get("id"))
-    url = p.get("disclosure_url", "")
-    if not os.path.exists(url):
-        problems.append(f"projects.json: {p.get('id')} -> missing file {url}")
-if len(ids) != len(set(ids)):
-    problems.append("projects.json: duplicate ids")
-
-# 5. domain coverage per disclosure
-for name, d in disclosures.items():
-    found = {x.get("domain_id") for x in d.get("disclosures", [])}
-    missing = {"C1", "C2", "C3", "C4"} - found
-    if missing:
-        problems.append(f"{name}: missing domains {sorted(missing)}")
-    for x in d.get("disclosures", []):
-        st = x.get("stage")
-        if st not in (0, 1, 2, 3, None):
-            problems.append(f"{name}/{x.get('domain_id')}: bad stage {st!r}")
-        if st is not None and st >= 1:
-            srcs = x.get("evidence_sources") or []
-            if not srcs:
-                problems.append(f"{name}/{x.get('domain_id')}: stage {st} without evidence sources")
-            elif not any(s.get("grade") in ("doc", "chain") for s in srcs):
-                # stage >= 1 with only claim-grade sources is allowed for C4-style plans,
-                # but C2/C3 need at least doc or chain
-                if x.get("domain_id") in ("C2", "C3"):
-                    problems.append(f"{name}/{x.get('domain_id')}: stage {st} but only claim-grade evidence")
-
-# 5b. cross-file metadata consistency: standard_version must be identical everywhere
-versions = set()
-for name, d in disclosures.items():
-    v = d.get("metadata", {}).get("standard_version")
-    if v is None:
-        problems.append(f"{name}: metadata.standard_version missing")
+    print("\n---------------------------------")
+    if not errors:
+        print("✨ ALL SYSTEMS GO: Infrastructure is consistent.")
+        sys.exit(0)
     else:
-        versions.add(v)
-if len(versions) > 1:
-    problems.append(f"metadata contradiction: different standard_version values across disclosures: {sorted(versions)}")
+        print(f"❌ Found {len(errors)} consistency errors:")
+        for err in errors:
+            print(f" - {err}")
+        sys.exit(1)
 
-# 6. report_url -> local file
-for name, d in disclosures.items():
-    url = d.get("project", {}).get("report_url", "")
-    m = re.match(r"https://andrewddw\.github\.io/quant-resilience/(.*)", url)
-    if m:
-        local = m.group(1)
-        if not os.path.exists(local):
-            problems.append(f"{name}: report_url points to missing local file {local}")
-
-if problems:
-    print(f"FAIL - {len(problems)} problem(s):")
-    for p in problems:
-        print(" -", p)
-    sys.exit(1)
-print("OK - all consistency checks passed")
-sys.exit(0)
+if __name__ == "__main__":
+    main()

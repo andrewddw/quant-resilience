@@ -102,8 +102,8 @@
               "null"
             ],
             "minimum": 0,
-            "maximum": 5,
-            "description": "Readiness stage: 0 (None) to 5 (Resilient). null = Unknown/Not Disclosed."
+            "maximum": 3,
+            "description": "Readiness stage (CRS-Lite v0.1): 0 (None) to 3 (Deployed). null = Unknown/Not Disclosed. Stages 4-5 are defined in RFC-001 and will be added in a future schema version."
           },
           "evidence_grade": {
             "type": "string",

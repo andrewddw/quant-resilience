@@ -83,9 +83,14 @@
   function overall(a) {
     const stages = a.disclosures.map(d => d.stage).filter(s => s !== null && s !== undefined);
     const hasUnknown = a.disclosures.some(d => d.stage === null || d.stage === undefined);
-    if (!stages.length) return { label: "U", cls: "stU", unknown: true };
-    const min = Math.min(...stages);
-    return { label: STAGE_NAMES[min] || `S${min}`, cls: "st" + min, unknown: hasUnknown };
+    const minKnown = stages.length ? Math.min(...stages) : null;
+    // When any domain is U, the primary status is U; show minimum known stage as detail.
+    if (hasUnknown) {
+      const detail = minKnown !== null ? ` (min known: ${STAGE_NAMES[minKnown] || 'S'+minKnown})` : '';
+      return { label: 'U · Incomplete assessment' + detail, cls: 'stU', unknown: true };
+    }
+    if (minKnown === null) return { label: 'U', cls: 'stU', unknown: true };
+    return { label: STAGE_NAMES[minKnown] || `S${minKnown}`, cls: 'st' + minKnown, unknown: false };
   }
 
   function sourceHtml(s) {
@@ -144,7 +149,11 @@
       // Use first project for meta if available
       if (ALL_PROJECTS.length) {
         document.getElementById("metaName").textContent = "CRS-Lite v0.1";
-        document.getElementById("metaUpdated").textContent = ALL_PROJECTS[0].metadata.updated_at;
+        const latestDate = ALL_PROJECTS.reduce((max, p) => {
+          const d = p.metadata && p.metadata.updated_at;
+          return (d && d > max) ? d : max;
+        }, "");
+        document.getElementById("metaUpdated").textContent = latestDate || "-";
       }
 
       render("");

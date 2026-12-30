@@ -2,7 +2,8 @@
   "metadata": {
     "standard_version": "0.1.0",
     "updated_at": "2026-12-24",
-    "disclosed_by": "Independent Analysis (Andrew D.)"
+    "disclosed_by": "Independent Analysis (Andrew D.)",
+    "next_review": "2027-01-26"
   },
   "project": {
     "id": "ethereum",
@@ -12,7 +13,8 @@
     "summary": "The reference case: EF runs a public, dated, code-level PQ plan (pq.ethereum.org, updated daily). Hash-based migration targets H1 2027; devnets with leanSPHINCS/XMSS signatures are live. Stage 3 awaits mainnet fork (Hegotá, target Q1 2027). Every other profile's effective readiness is bounded by this timeline.",
     "report_url": "https://andrewddw.github.io/quant-resilience/docs/assessments/ethereum-2026-12-19.md",
     "scope_complete": true,
-    "scope_note": "Scope = published plans, EIPs and devnets; fork dates provisional by nature"
+    "scope_note": "Scope = published plans, EIPs and devnets; fork dates provisional by nature",
+    "logo_url": "https://www.google.com/s2/favicons?domain=ethereum.org&sz=64"
   },
   "disclosures": [
     {

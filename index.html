@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quant Resilience — cryptographic readiness profiles</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <style>
   :root {
     --bg: #0d1117; --panel: #161b22; --border: #2d333b; --text: #e6edf3;
@@ -12,32 +13,31 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font: 15px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 40px 20px 80px; }
-  header h1 { font-size: 28px; letter-spacing: -0.5px; }
-  header .tag { color: var(--muted); margin-top: 6px; }
-  .toolbar { display: flex; gap: 10px; margin: 24px 0 16px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 80px; }
+  nav { display: flex; align-items: baseline; gap: 18px; padding: 22px 0 0; flex-wrap: wrap; }
+  nav .brand { font-size: 22px; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.5px; }
+  nav a.link { color: var(--muted); text-decoration: none; font-size: 14px; }
+  nav a.link:hover { color: var(--accent); }
+  header.sub { color: var(--muted); margin: 6px 0 24px; font-size: 14px; }
+  .toolbar { display: flex; gap: 10px; margin: 0 0 16px; }
   .toolbar input {
     flex: 1; background: var(--panel); border: 1px solid var(--border);
     color: var(--text); border-radius: 8px; padding: 9px 12px; font-size: 14px;
   }
   .toolbar input:focus { outline: none; border-color: var(--accent); }
+  .section-title { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin: 26px 0 10px; }
   .card {
     background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-    padding: 18px 20px; margin-bottom: 14px; cursor: pointer; transition: border-color .15s;
+    padding: 18px 20px; margin-bottom: 14px; transition: border-color .15s;
   }
-  .card:hover { border-color: var(--accent); }
+  .card.clickable:hover { border-color: var(--accent); cursor: pointer; }
   .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .card h2 { font-size: 18px; }
+  .card h2 { font-size: 18px; display: flex; align-items: center; gap: 8px; }
+  .logo { width: 20px; height: 20px; border-radius: 4px; vertical-align: middle; }
   .meta { color: var(--muted); font-size: 13px; }
   .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
   .demo-flag { background: #3d1e00; color: #ffa657; border: 1px solid #9e6a03; }
   .scope-flag { background: transparent; color: var(--u); border: 1px solid var(--u); cursor: help; margin-left: 8px; }
-  .checks { margin-top: 14px; display: none; }
-  .card.open .checks { display: block; }
-  .check { border-top: 1px solid var(--border); padding: 12px 0; }
-  .check:first-child { border-top: none; }
-  .check-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .check-label { font-weight: 600; min-width: 220px; }
   .stage { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 6px; color: #fff; }
   .st0 { background: var(--s0); } .st1 { background: var(--s1); color: #000; }
   .st2 { background: var(--s2); color: #000; } .st3 { background: var(--s3); color: #000; }
@@ -48,49 +48,89 @@
   .sources a { color: var(--accent); text-decoration: none; }
   .sources a:hover { text-decoration: underline; }
   .summary { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .btn { display: inline-block; background: transparent; border: 1px solid var(--border); color: var(--accent);
+         border-radius: 8px; padding: 6px 14px; font-size: 13px; cursor: pointer; text-decoration: none; margin-top: 10px; }
+  .btn:hover { border-color: var(--accent); }
+  .backlink { display: inline-block; color: var(--accent); text-decoration: none; font-size: 14px; margin: 18px 0 10px; }
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 16px; }
   footer a { color: var(--accent); }
   .empty { color: var(--muted); text-align: center; padding: 40px 0; display: none; }
+  /* migration tracker */
+  .tracker-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .tracker-label { min-width: 220px; font-weight: 600; font-size: 14px; }
+  .steps { display: flex; gap: 4px; }
+  .step { width: 34px; height: 8px; border-radius: 4px; background: var(--border); }
+  .step.on0 { background: var(--s0); } .step.on1 { background: var(--s1); }
+  .step.on2 { background: var(--s2); } .step.on3 { background: var(--s3); }
+  .step.unknown { background: transparent; border: 1px dashed var(--u); }
+  /* dependency graph (simplified) */
+  .graph { margin: 14px 0; padding: 16px; border: 1px solid var(--border); border-radius: 12px; }
+  .graph-title { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .graph-domains { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .graph-node { text-align: center; padding: 8px 4px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+  .graph-node small { display: block; font-weight: 400; color: rgba(0,0,0,.55); }
+  .gn-U { background: transparent; border: 1px dashed var(--u); color: var(--u); }
+  .gn-U small { color: var(--u); opacity: .7; }
+  .gn-0, .gn-1, .gn-2, .gn-3 small { color: rgba(0,0,0,.6); }
+  .gn-0 { background: var(--s0); color: #fff; } .gn-1 { background: var(--s1); color: #000; }
+  .gn-2 { background: var(--s2); color: #000; } .gn-3 { background: var(--s3); color: #000; }
+  .graph-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; height: 26px; }
+  .graph-links span { border-left: 2px solid var(--border); border-right: 2px solid var(--border); margin: 0 auto; width: 0; height: 100%; }
+  .graph-anchor { margin-top: 0; text-align: center; padding: 10px; border: 1px solid var(--border); border-radius: 8px;
+                   background: var(--bg); font-size: 13px; }
+  /* markdown pages */
+  .md-page { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 28px 32px; margin-top: 14px; }
+  .md-page h1 { font-size: 26px; margin: 18px 0 10px; } .md-page h2 { font-size: 20px; margin: 22px 0 8px; border-top: 1px solid var(--border); padding-top: 18px; }
+  .md-page h3 { font-size: 16px; margin: 16px 0 6px; } .md-page p { margin: 8px 0; }
+  .md-page ul, .md-page ol { margin: 8px 0 8px 22px; } .md-page li { margin: 4px 0; }
+  .md-page table { border-collapse: collapse; margin: 12px 0; width: 100%; font-size: 14px; }
+  .md-page th, .md-page td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+  .md-page th { background: var(--bg); } .md-page code { background: var(--bg); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .md-page a { color: var(--accent); } .md-page blockquote { border-left: 3px solid var(--border); padding-left: 14px; color: var(--muted); margin: 10px 0; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>Quant Resilience</h1>
-    <div class="tag">Independent cryptographic readiness profiles for crypto projects · methodology <span id="metaName"></span> · updated <span id="metaUpdated"></span></div>
-  </header>
+  <nav>
+    <a class="brand" href="#/">Quant Resilience</a>
+    <a class="link" href="#/">Assessments</a>
+    <a class="link" href="#roadmap">Roadmap</a>
+    <a class="link" href="#methodology">Methodology</a>
+    <a class="link" href="https://github.com/andrewddw/quant-resilience" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <header class="sub" id="subtitle">Independent cryptographic readiness profiles · loading…</header>
 
-  <div class="toolbar">
-    <input id="search" type="search" placeholder="Search projects…" autocomplete="off">
-  </div>
-
-  <div id="list"></div>
+  <div id="main"></div>
   <div class="empty" id="empty">No matching projects.</div>
 
   <footer>
     Assessments show readiness stages per check — the weakest component defines the profile.
     <b>U</b> = unverified. This is not a security certificate, not investment advice.
-    Methodology: <a href="methodology.md">CRS-Lite v0.1</a> · X: <a href="https://x.com/quantresilienc">@quantresilienc</a>
+    Methodology: <a href="#methodology">CRS-Lite v0.1</a> · X: <a href="https://x.com/quantresilienc">@quantresilienc</a>
   </footer>
 </div>
 
 <script>
-  const STAGE_NAMES = ["0 · Unknown/none", "1 · Inventoried", "2 · Planned", "3 · Deployed"];
+  const STAGE_NAMES = ["0 · None", "1 · Inventoried", "2 · Planned", "3 · Deployed"];
   const EV_NAMES = { claim: "E-claim", doc: "E-doc", chain: "E-chain" };
-
+  const GH_BASE = "https://andrewddw.github.io/quant-resilience/";
   let ALL_PROJECTS = [];
 
   function overall(a) {
     const stages = a.disclosures.map(d => d.stage).filter(s => s !== null && s !== undefined);
     const hasUnknown = a.disclosures.some(d => d.stage === null || d.stage === undefined);
     const minKnown = stages.length ? Math.min(...stages) : null;
-    // When any domain is U, the primary status is U; show minimum known stage as detail.
     if (hasUnknown) {
-      const detail = minKnown !== null ? ` (min known: ${STAGE_NAMES[minKnown] || 'S'+minKnown})` : '';
-      return { label: 'U · Incomplete assessment' + detail, cls: 'stU', unknown: true };
+      const detail = minKnown !== null ? ` (min known: ${STAGE_NAMES[minKnown]})` : "";
+      return { label: "U · Incomplete assessment" + detail, cls: "stU", unknown: true };
     }
-    if (minKnown === null) return { label: 'U', cls: 'stU', unknown: true };
-    return { label: STAGE_NAMES[minKnown] || `S${minKnown}`, cls: 'st' + minKnown, unknown: false };
+    if (minKnown === null) return { label: "U", cls: "stU", unknown: true };
+    return { label: STAGE_NAMES[minKnown], cls: "st" + minKnown, unknown: false };
+  }
+
+  function logoHtml(a) {
+    const u = a.project.logo_url;
+    return u ? `<img class="logo" src="${u}" alt="" onerror="this.style.display='none'">` : "";
   }
 
   function sourceHtml(s) {
@@ -103,23 +143,57 @@
   function checkHtml(c) {
     const stageBadge = (c.stage === null || c.stage === undefined)
       ? '<span class="stage stU">U · unverified</span>'
-      : `<span class="stage st${c.stage}">${STAGE_NAMES[c.stage] || `S${c.stage}`}</span>`;
-    return `<div class="check">
-      <div class="check-row">
-        <span class="check-label">${c.domain_id}. ${c.domain_label}</span>
-        ${stageBadge}
-        <span class="ev">${EV_NAMES[c.evidence_grade] || ""}</span>
-      </div>
-      ${c.justification ? `<div class="notes">${c.justification}</div>` : ""}
-      ${sourceHtml(c.evidence_sources)}
-    </div>`;
+      : `<span class="stage st${c.stage}">${STAGE_NAMES[c.stage]}</span>`;
+    return `<div class="tracker-row">
+      <span class="tracker-label">${c.domain_id}. ${c.domain_label}</span>
+      ${stageBadge}
+      <span class="ev">${EV_NAMES[c.evidence_grade] || ""}</span>
+    </div>
+    ${c.justification ? `<div class="notes">${c.justification}</div>` : ""}
+    ${sourceHtml(c.evidence_sources)}`;
   }
 
-  function cardHtml(a, isDemo) {
+  // Simplified migration tracker: stage progress per domain + next review
+  function trackerHtml(a) {
+    const rows = a.disclosures.map(d => {
+      const st = d.stage;
+      const steps = [0,1,2,3].map(i => {
+        if (st === null || st === undefined) return `<span class="step unknown"></span>`;
+        return `<span class="step ${i <= st ? "on"+st : ""}"></span>`;
+      }).join("");
+      return `<div class="tracker-row"><span class="tracker-label">${d.domain_id}. ${d.domain_label}</span><span class="steps">${steps}</span></div>`;
+    }).join("");
+    const nr = a.metadata && a.metadata.next_review
+      ? `<div class="notes" style="margin-top:8px">Next scheduled review: <b>${a.metadata.next_review}</b></div>` : "";
+    return `<div class="graph"><div class="graph-title">Migration tracker</div>${rows}${nr}</div>`;
+  }
+
+  // Simplified dependency graph: domains of the project -> Ethereum L1 anchor
+  function graphHtml(a) {
+    const isEth = a.project.id === "ethereum";
+    const ethDep = !isEth && a.project.network && /ethereum/i.test(a.project.network);
+    if (!ethDep && !isEth) return "";
+    const eth = ALL_PROJECTS.find(p => p.project.id === "ethereum");
+    const doms = a.disclosures.map(d => {
+      const cls = (d.stage === null || d.stage === undefined) ? "gn-U" : "gn-" + d.stage;
+      const sub = (d.stage === null || d.stage === undefined) ? "U" : STAGE_NAMES[d.stage].split("·")[0].trim();
+      return `<div class="graph-node ${cls}">${d.domain_id}<small>${sub}</small></div>`;
+    }).join("");
+    let anchor = "";
+    if (ethDep && eth) {
+      const o = overall(eth);
+      anchor = `<div class="graph-links"><span></span><span></span><span></span><span></span></div>
+        <div class="graph-anchor">depends on <b>Ethereum L1</b> — baseline profile: ${o.label} · <a href="#project-ethereum" style="color:var(--accent)">view profile</a></div>`;
+    }
+    return `<div class="graph"><div class="graph-title">Cryptographic dependencies${isEth ? " (this project is the anchor)" : ""}</div>
+      <div class="graph-domains">${doms}</div>${anchor}</div>`;
+  }
+
+  function listCardHtml(a) {
     const o = overall(a);
-    return `<div class="card" data-id="${a.project.id}">
+    return `<div class="card clickable" onclick="location.hash='project-${a.project.id}'">
       <div class="card-head">
-        <h2>${a.project.name} ${isDemo ? '<span class="badge demo-flag">DEMO</span>' : ""}</h2>
+        <h2>${logoHtml(a)}${a.project.name} ${a._isDemo ? '<span class="badge demo-flag">DEMO</span>' : ""}</h2>
         <span class="meta">${a.project.type} · ${a.project.network} · as of ${a.metadata.updated_at}</span>
       </div>
       <div class="card-head" style="margin-top:8px">
@@ -127,58 +201,118 @@
         ${a.project.scope_complete === false ? `<span class="badge scope-flag" title="${a.project.scope_note || ""}">scope incomplete</span>` : ""}
       </div>
       ${a.project.summary ? `<div class="summary">${a.project.summary}</div>` : ""}
-      ${a.project.report_url ? `<div class="sources"><a href="${a.project.report_url}">Full assessment report →</a></div>` : ""}
       ${a.team_response ? `<div class="notes" style="margin-top:8px"><b>Team response:</b> ${a.team_response}</div>` : ""}
-      <div class="checks">${a.disclosures.map(checkHtml).join("")}</div>
+      <a class="btn" href="#project-${a.project.id}">Open profile →</a>
     </div>`;
+  }
+
+  function renderList() {
+    document.getElementById("subtitle").textContent =
+      "Independent cryptographic readiness profiles · methodology CRS-Lite v0.1 · " + ALL_PROJECTS.length + " profiles";
+    const main = document.getElementById("main");
+    main.innerHTML = `
+      <div class="toolbar"><input id="search" type="search" placeholder="Search projects…" autocomplete="off"></div>
+      <div id="real"></div>
+      <div id="demoSection"></div>
+      <div class="empty" id="emptyList">No matching projects.</div>`;
+    render("");
+    document.getElementById("search").addEventListener("input", e => render(e.target.value));
+  }
+
+  function render(filter) {
+    const f = (filter || "").toLowerCase();
+    const match = a => !f || a.project.name.toLowerCase().includes(f) ||
+      (a.project.type || "").toLowerCase().includes(f) || (a.project.network || "").toLowerCase().includes(f);
+    const real = ALL_PROJECTS.filter(a => !a._isDemo && match(a));
+    const demo = ALL_PROJECTS.filter(a => a._isDemo);
+    document.getElementById("real").innerHTML = real.map(listCardHtml).join("");
+    document.getElementById("demoSection").innerHTML = demo.length
+      ? `<div class="section-title">Demonstration</div>` + demo.map(listCardHtml).join("") : "";
+    document.getElementById("emptyList").style.display = real.length ? "none" : "block";
+  }
+
+  function renderProject(id) {
+    const a = ALL_PROJECTS.find(p => p.project.id === id);
+    if (!a) { renderList(); return; }
+    document.getElementById("subtitle").textContent = "Profile · " + a.project.name;
+    const o = overall(a);
+    const reportRel = a.project.report_url ? a.project.report_url.replace(/^https?:\/\/[^/]+\/quant-resilience\//, "") : null;
+    document.getElementById("main").innerHTML = `
+      <a class="backlink" href="#/">← All assessments</a>
+      <div class="card">
+        <div class="card-head">
+          <h2>${logoHtml(a)}${a.project.name} ${a._isDemo ? '<span class="badge demo-flag">DEMO</span>' : ""}</h2>
+          <span class="meta">${a.project.type} · ${a.project.network} · as of ${a.metadata.updated_at}</span>
+        </div>
+        <div class="card-head" style="margin-top:8px">
+          <span class="stage ${o.cls}">${o.label}</span>
+          ${a.project.scope_complete === false ? `<span class="badge scope-flag" title="${a.project.scope_note || ""}">scope incomplete</span>` : ""}
+        </div>
+        ${a.project.summary ? `<div class="summary">${a.project.summary}</div>` : ""}
+        ${a.team_response ? `<div class="notes" style="margin-top:8px"><b>Team response:</b> ${a.team_response}</div>` : ""}
+      </div>
+      ${trackerHtml(a)}
+      ${graphHtml(a)}
+      <div class="card">
+        ${a.disclosures.map(checkHtml).join("")}
+        ${reportRel ? `<a class="btn" href="#report-${a.project.id}">Read full assessment report →</a>` : ""}
+      </div>`;
+    window.scrollTo(0, 0);
+  }
+
+  async function renderMdPage(path, title) {
+    document.getElementById("subtitle").textContent = title;
+    const main = document.getElementById("main");
+    main.innerHTML = `<a class="backlink" href="#/">← Back</a><div class="md-page" id="mdBody">Loading…</div>`;
+    try {
+      const res = await fetch(path);
+      const text = await res.text();
+      const body = document.getElementById("mdBody");
+      body.innerHTML = (window.marked) ? marked.parse(text) : `<pre>${text.replace(/</g,"&lt;")}</pre>`;
+    } catch (e) {
+      document.getElementById("mdBody").innerHTML = `<p>Could not load <code>${path}</code>.</p>`;
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function route() {
+    const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (h.startsWith("project-")) renderProject(h.slice(8));
+    else if (h === "roadmap") renderMdPage("ROADMAP.md", "Roadmap");
+    else if (h === "methodology") renderMdPage("methodology.md", "Methodology — CRS-Lite v0.1");
+    else if (h.startsWith("report-")) {
+      const a = ALL_PROJECTS.find(p => p.project.id === h.slice(7));
+      const rel = a && a.project.report_url ? a.project.report_url.replace(/^https?:\/\/[^/]+\/quant-resilience\//, "") : null;
+      if (rel) renderMdPage(rel, "Assessment report · " + (a ? a.project.name : ""));
+      else renderList();
+    }
+    else renderList();
   }
 
   async function init() {
     try {
       const res = await fetch("projects.json");
       const projectList = await res.json();
-      
       const projectData = await Promise.all(projectList.map(async p => {
         const dRes = await fetch(p.disclosure_url);
         const disclosure = await dRes.json();
         return { ...disclosure, _isDemo: p.demo };
       }));
-
       ALL_PROJECTS = projectData;
-      
-      // Use first project for meta if available
-      if (ALL_PROJECTS.length) {
-        document.getElementById("metaName").textContent = "CRS-Lite v0.1";
-        const latestDate = ALL_PROJECTS.reduce((max, p) => {
-          const d = p.metadata && p.metadata.updated_at;
-          return (d && d > max) ? d : max;
-        }, "");
-        document.getElementById("metaUpdated").textContent = latestDate || "-";
-      }
-
-      render("");
+      const latestDate = ALL_PROJECTS.reduce((max, p) => {
+        const d = p.metadata && p.metadata.updated_at;
+        return (d && d > max) ? d : max;
+      }, "");
+      document.getElementById("subtitle").dataset.latest = latestDate;
+      route();
     } catch (e) {
-      console.error("Error loading projects:", e);
-      document.getElementById("list").innerHTML = `<div class="empty" style="display:block">Error loading data. Please check console.</div>`;
+      console.error("Error loading data:", e);
+      document.getElementById("main").innerHTML =
+        `<div class="card"><p>Error loading data. Check console. Local preview: run <code>python3 -m http.server</code> and open http://localhost:8000</p></div>`;
     }
   }
 
-  function render(filter) {
-    const f = (filter || "").toLowerCase();
-    const shown = ALL_PROJECTS.filter(a =>
-      !f || a.project.name.toLowerCase().includes(f) || (a.project.type || "").toLowerCase().includes(f) || (a.project.network || "").toLowerCase().includes(f)
-    );
-    // Demo profile is always pinned to the top, regardless of projects.json order.
-    shown.sort((a, b) => (b._isDemo ? 1 : 0) - (a._isDemo ? 1 : 0));
-    list.innerHTML = shown.map(a => cardHtml(a, a._isDemo)).join("");
-    document.getElementById("empty").style.display = shown.length ? "none" : "block";
-    list.querySelectorAll(".card").forEach(el =>
-      el.addEventListener("click", () => el.classList.toggle("open"))
-    );
-  }
-
-  const list = document.getElementById("list");
-  document.getElementById("search").addEventListener("input", e => render(e.target.value));
+  window.addEventListener("hashchange", () => { if (ALL_PROJECTS.length) route(); });
   init();
 </script>
 </body>

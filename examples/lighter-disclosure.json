@@ -2,7 +2,8 @@
   "metadata": {
     "standard_version": "0.1.0",
     "updated_at": "2026-12-18",
-    "disclosed_by": "Independent Analysis (Andrew D.)"
+    "disclosed_by": "Independent Analysis (Andrew D.)",
+    "next_review": "2027-01-31"
   },
   "project": {
     "id": "lighter",
@@ -12,7 +13,8 @@
     "summary": "One of the first exchange L2s to publish a concrete PQ roadmap (3 Dec 2026). Hash-based batch proofs are the strongest component; governance multisigs and L1 dependencies remain classical.",
     "report_url": "https://andrewddw.github.io/quant-resilience/docs/assessments/lighter-2026-12-18.md",
     "scope_complete": false,
-    "scope_note": "L1 contract state not verified on-chain directly; sidecar internals unexamined; operator EOA inventory partial; team response pending public confirmation"
+    "scope_note": "L1 contract state not verified on-chain directly; sidecar internals unexamined; operator EOA inventory partial; team response pending public confirmation",
+    "logo_url": "https://www.google.com/s2/favicons?domain=lighter.xyz&sz=64"
   },
   "disclosures": [
     {

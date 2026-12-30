@@ -2,7 +2,8 @@
   "metadata": {
     "standard_version": "0.1.0",
     "updated_at": "2026-12-18",
-    "disclosed_by": "Independent Analysis (Andrew D.)"
+    "disclosed_by": "Independent Analysis (Andrew D.)",
+    "next_review": "2027-03-18"
   },
   "project": {
     "id": "aave",
@@ -12,7 +13,8 @@
     "summary": "The largest lending protocol has zero project-published PQ work: no inventory, no threat model, no roadmap. All user ops and governance rely on exposed ECDSA keys. Strong classical security (345+ audit days for V4) provides no quantum assurance. Notable: V4 rollout window and Arc (PQ whitepaper) exploration are the opening to engage the DAO.",
     "report_url": "https://andrewddw.github.io/quant-resilience/docs/assessments/aave-2026-12-18.md",
     "scope_complete": false,
-    "scope_note": "Multisig thresholds across 19+ networks not verified on-chain directly; private PQ work unknown until DAO responds"
+    "scope_note": "Multisig thresholds across 19+ networks not verified on-chain directly; private PQ work unknown until DAO responds",
+    "logo_url": "https://www.google.com/s2/favicons?domain=aave.com&sz=64"
   },
   "disclosures": [
     {

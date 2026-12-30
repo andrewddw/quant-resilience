@@ -72,6 +72,11 @@
         "scope_note": {
           "type": "string",
           "description": "When scope_complete is false, lists what remains unverified (shown as a tooltip on the scope flag)."
+        },
+        "logo_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional project logo/icon URL, shown next to the project name."
         }
       }
     },

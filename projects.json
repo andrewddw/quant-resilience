@@ -18,5 +18,10 @@
     "id": "ethereum",
     "disclosure_url": "examples/ethereum-disclosure.json",
     "demo": false
+  },
+  {
+    "id": "starknet",
+    "disclosure_url": "examples/starknet-disclosure.json",
+    "demo": false
   }
 ]

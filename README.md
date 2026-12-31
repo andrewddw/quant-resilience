@@ -32,6 +32,7 @@ RFC-002 territory.
 ## Scheduled re-checks
 
 - [outreach.ics](outreach.ics) - import into your calendar (double-click):
+  - Jan 17, 2027: Starknet check (proposed L1 public testnet, team target mid-Jan)
   - Jan 31, 2027: Lighter check (team target: leanSPHINCS by end of January)
   - Mar 18, 2027: Aave reassessment (90 days from the 2026-12-18 baseline)
 - Early reassessment on trigger: public PQ inventory, key architecture change, V4 launch, Arc decision.

@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "standard_version": "0.1.0",
+    "updated_at": "2026-12-31",
+    "disclosed_by": "Independent Analysis (Andrew D.)",
+    "next_review": "2027-01-31"
+  },
+  "project": {
+    "id": "starknet",
+    "name": "Starknet",
+    "type": "Validity rollup (STARK) on Ethereum; native account abstraction",
+    "network": "Ethereum L2 (+ proposed own L1)",
+    "summary": "Strongest published PQ plan in our set: a public migration register (quantum.starkware.co), hash-based STARK proofs by design, native account abstraction that lets accounts swap signature schemes without forking, and a Falcon-512 account demonstrated on mainnet. Weak link: governance multisigs (2-of-6, 2-of-4, 9-of-12 emergency) remain classical ECDSA with no published PQ plan. On 28 Dec 2026 StarkWare announced its own all-hash-based-signature L1 is in development (testnet mid-Jan 2027, mainnet Q1 2027 pending non-binding governance vote).",
+    "report_url": "https://andrewddw.github.io/quant-resilience/docs/assessments/starknet-2026-12-31.md",
+    "scope_complete": false,
+    "scope_note": "Multisig addresses taken from third-party trackers (L2Beat/caper/Blockworks), not verified on-chain directly; PQ demonstrations unaudited; proposed L1 unaudited research preview",
+    "logo_url": "https://www.google.com/s2/favicons?domain=starknet.io&sz=64"
+  },
+  "disclosures": [
+    {
+      "domain_id": "C1",
+      "domain_label": "User signatures",
+      "stage": 2,
+      "evidence_grade": "chain",
+      "justification": "Standard accounts sign with elliptic-curve keys (stark curve); pubkeys exposed on-chain once an account signs. Native account abstraction lets any account swap validation logic without forking: an OpenZeppelin Falcon-512 (lattice-based) account was demonstrated on mainnet in Jul 2026 (unaudited, no wallet support), and StarkWare signed a testnet tx with an ML-DSA key in a phone secure chip. Mechanism proven; adoption and audits pending.",
+      "evidence_sources": [
+        {
+          "grade": "chain",
+          "url": "https://x.com/OpenZeppelin/status/2079973346184475079",
+          "note": "Falcon-512 account on Starknet mainnet, Jul 2026"
+        },
+        {
+          "grade": "doc",
+          "url": "https://starkware.co/blog/the-architecture-advantage-starknets-quantum-readiness-roadmap",
+          "note": "official PQ roadmap, Jun 30 2026, updated Nov 2026"
+        }
+      ]
+    },
+    {
+      "domain_id": "C2",
+      "domain_label": "Admin keys & governance",
+      "stage": 1,
+      "evidence_grade": "chain",
+      "justification": "Upgrade authority: StarkWare 2-of-6 multisig through an 8-day DelayedExecutor; 2-of-4 bridge multisig with NO delay; 2-of-4 SHARP multisig (8-day); Security Council 9-of-12 emergency route. All classical EC-based, inventory documented by third parties (L2Beat, caper, Blockworks); no project-published PQ plan for governance keys found. STRK voting (94% backed the L1 proposal, Dec 29) is non-binding for upgrades.",
+      "evidence_sources": [
+        {
+          "grade": "chain",
+          "url": "https://eth.blockscout.com/address/0x15e8c684FD095d4796A0c0CF678554F4c1C7C361",
+          "note": "Security Council contract"
+        },
+        {
+          "grade": "doc",
+          "url": "https://caper.network/wiki/daos/networks/starknet",
+          "note": "governance structure: thresholds, routes, timelocks"
+        }
+      ]
+    },
+    {
+      "domain_id": "C3",
+      "domain_label": "Dependencies (L1, bridges, DA)",
+      "stage": 2,
+      "evidence_grade": "doc",
+      "justification": "Settlement, bridge, messaging and DA depend on Ethereum's own migration while Starknet settles on Ethereum (acknowledged in the official register). StarkWare is building its own all-hash-based-signature L1 to bring these surfaces under its control: announced in development 28 Dec 2026, public testnet planned mid-Jan 2027, mainnet Q1 2027 pending governance vote; code public since 9 Dec as unaudited research preview.",
+      "evidence_sources": [
+        {
+          "grade": "doc",
+          "url": "http://quantum.starkware.co/roadmap",
+          "note": "official migration register: bridge/DA surfaces, L1 research"
+        },
+        {
+          "grade": "doc",
+          "url": "https://pqtracker.xyz/chains/starknet",
+          "note": "independent tracker: L1 in development, dates"
+        }
+      ]
+    },
+    {
+      "domain_id": "C4",
+      "domain_label": "Migration plan",
+      "stage": 2,
+      "evidence_grade": "chain",
+      "justification": "Public dated plan with a component-level register: OS config hash migrated Pedersen -> BLAKE2s-256, LIVE on mainnet since 8 Jul 2026 (v0.14.3); state commitment and contract-address derivation planned for 2027; migration tooling for existing contracts announced but no public spec. STARK proofs are hash-based by design (collision-resistant hashes, not EC). Plan quality is the highest observed so far; stage stays 2 until state commitment ships and accounts migrate at scale.",
+      "evidence_sources": [
+        {
+          "grade": "chain",
+          "url": "https://quantum.starkware.co/roadmap?record=R5",
+          "note": "migration register: OS config hash live (v0.14.3)"
+        },
+        {
+          "grade": "doc",
+          "url": "https://starkware.co/blog/why-quantum-security-is-not-enough-to-secure-your-blockchain",
+          "note": "crypto-agility framing, Nov 3 2026"
+        }
+      ]
+    }
+  ],
+  "team_response": null
+}
